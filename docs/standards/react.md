@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/react.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | React web applications and shared UI packages |
 | **Last reviewed** | 2026-12-04 |
@@ -114,3 +116,9 @@ Target **WCAG 2.2 AA**. These are requirements, not polish. The full rules are i
 ## Testing
 
 See [testing.md](./testing.md#component-tests). In short: test behavior through the rendered UI with Testing Library and `userEvent`, find elements by role or label, mock the HTTP boundary (not your own components), and cover loading, error, empty, and permission states. Component tests live next to the component as `<Component>.test.tsx`.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/testing.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every repository and every package |
 | **Last reviewed** | 2026-12-04 |
@@ -85,3 +87,9 @@ A pull request is ready for review when:
 - format, lint, type-check, test, and build commands pass, plus any database or infrastructure job relevant to the change;
 - new tests fail without the change and pass with it;
 - no test depends on time, order, network, or another test's data.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

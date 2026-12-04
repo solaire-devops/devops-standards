@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/data-and-api.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Relational database schemas, migrations, queries, HTTP APIs, and API contracts |
 | **Last reviewed** | 2026-12-04 |
@@ -108,3 +110,9 @@ Define every request and response shape **once**, in a machine-readable schema (
 ## Imports and files from the outside
 
 Rules for CSV and file ingestion are in [security.md](./security.md#files-and-csv). The data rules above apply as well: staged tables, row-level rejection reasons, a dry run before commit, and an audit record of who imported what.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

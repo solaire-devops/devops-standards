@@ -2,7 +2,7 @@
 
 How the OLG DevOps standards are owned, changed, and enforced.
 
-> Status: Draft. The team should confirm the roles and thresholds below, which are proposed defaults.
+> Status: Draft, version 0.1. Source: `docs/governance/README.md`. The team should confirm the roles and thresholds below, which are proposed defaults.
 
 ## Roles
 
@@ -58,3 +58,9 @@ Each standard is reviewed at least once a year. The `Last reviewed` date in the 
 ## Versioning
 
 Releases follow Semantic Versioning, described in the [README](../../README.md#versioning).
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

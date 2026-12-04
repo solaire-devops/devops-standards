@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/general.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | All code, scripts, configuration, and documentation, in any language |
 | **Last reviewed** | 2026-12-04 |
@@ -241,3 +243,9 @@ A suppression tells a tool to ignore a rule. It's a decision, so it needs a reco
 - **MUST** state the reason, or link a work item, on the same line or the line above.
 - **MUST** scope it as narrowly as possible: one line, not one file.
 - Review suppressions in the pull request that adds them. Don't add one to get CI green without understanding the finding.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

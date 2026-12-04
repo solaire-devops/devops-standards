@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/security.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | All code and operations |
 | **Last reviewed** | 2026-12-04 |
@@ -129,3 +131,9 @@ New external surfaces, new identity flows, and new places where personal data is
 Suspected vulnerabilities, leaked secrets, and personal-data exposure are reported privately and immediately to the **DevSecOps team**, through its shared mailbox. The DevSecOps team escalates confirmed incidents and any personal-data exposure to the **Cyber Security Manager**. Names and contact details are in [Governance](../governance/README.md#contacts).
 
 Don't open a public issue or describe the details in a pull request, chat channel, or commit message. If you can't reach the DevSecOps team, go straight to the Cyber Security Manager. Don't wait.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

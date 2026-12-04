@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/ci-cd.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Build, test, and deployment pipelines. The examples use GitHub Actions |
 | **Last reviewed** | 2026-12-04 |
@@ -75,3 +77,9 @@ Treat high and critical findings in reachable code as blockers. Record decisions
 ## Pre-commit hooks
 
 A `.pre-commit-config.yaml` that runs the fast subset locally (formatter, linter, secret scan) saves review time. CI remains the source of truth, so a hook is never the only check **[target]**.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

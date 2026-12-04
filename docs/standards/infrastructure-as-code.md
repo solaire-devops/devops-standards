@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/infrastructure-as-code.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Terraform and HCL, and the principles for any infrastructure-as-code tool (for example AWS CDK) |
 | **Last reviewed** | 2026-12-04 |
@@ -76,3 +78,9 @@ Run these in CI and block merge **[automated]**:
 - The same principles apply: review, pipeline apply, no console changes, least privilege, and private by default.
 - Run the synthesis step (`cdk synth`) in CI and test constructs with assertions.
 - Keep stacks small and named for one concern. Pass environment values in as configuration, not as literals.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/python.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | All Python: applications, scripts, migrations, and tests |
 | **Last reviewed** | 2026-12-04 |
@@ -232,3 +234,9 @@ max-statements = 50
 ```
 
 Set `target-version` to match your [runtime floor](#runtime-floor).
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
