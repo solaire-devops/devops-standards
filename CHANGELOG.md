@@ -11,3 +11,5 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Draft engineering standards, generalised from two internal projects: general, version control, testing, security, data and API, TypeScript, React, NestJS, Python, web front end, infrastructure as code, CI/CD, containers, observability, and scripting.
 - Developer workflow guide and an expanded onboarding reading order.
 - Pull request template and project baseline templates.
+- Document versions, `Source` rows, and revision history tables for standards and governance documents.
+- Publishing to Confluence guidance in CONTRIBUTING.md.

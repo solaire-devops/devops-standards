@@ -39,6 +39,7 @@ Copy this into `.github/pull_request_template.md` in each repository. Delete sec
 - [ ] Format, lint, type-check, test, and build pass
 - [ ] No secrets or personal data in code, tests, logs, or docs
 - [ ] Documentation and API documents updated
+- [ ] Version and revision history updated for any standard I changed
 - [ ] I reviewed my own diff
 ```
 

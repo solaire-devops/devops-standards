@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/typescript.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every `.ts` and `.tsx` file: APIs, web apps, workers, shared packages, infrastructure code |
 | **Last reviewed** | 2026-12-04 |
@@ -125,3 +127,9 @@ Recommended additions **[target]**:
 - Type-aware rules (`recommendedTypeChecked`): `no-floating-promises`, `no-misused-promises`, `await-thenable`, `switch-exhaustiveness-check`.
 - `consistent-type-imports`, `eqeqeq`, and `no-console` in server code.
 - The complexity rules from [general.md](./general.md#complexity-and-size): `complexity` (10), `max-depth` (3), `max-params` (5), `max-lines-per-function` (50). Start them as warnings and baseline existing hits.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/web-frontend.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Plain JavaScript, CSS, and HTML, and the accessibility rules for every web UI, including React applications |
 | **Last reviewed** | 2026-12-04 |
@@ -129,3 +131,9 @@ Add these in CI only, with pinned versions. The application keeps its own deploy
 | ESLint (flat config) | Correctness and style | `eqeqeq`, `no-var`, `prefer-const`, `no-eval`, `no-implied-eval`, `complexity`, `max-lines-per-function`, `max-params`, `max-depth`, and an unsanitized-HTML rule such as `no-unsanitized` |
 | Stylelint | CSS correctness and conventions | Disallow `!important` and ID selectors, a `selector-class-pattern` for kebab-case, and no hex colors outside the theme file |
 | axe | Accessibility scan | WCAG 2.2 A and AA rule sets |
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

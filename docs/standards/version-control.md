@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/version-control.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every change to every repository, by people and by AI assistants |
 | **Last reviewed** | 2026-12-04 |
@@ -112,7 +114,7 @@ Review the change for what a tool can't see. Be kind, specific, and prompt.
 | UI | Is it accessible (keyboard, labels, contrast)? Are the loading, error, empty, and denied states there? |
 | Tests | Are the criteria covered, deterministic, and at the right layer? Would the tests fail without the change? |
 | Operations | Are logs useful and safe? Is configuration documented? Is rollback clear? |
-| Docs | Are the README, API documents, and decision records updated? |
+| Docs | Are the README, API documents, and decision records updated? For a change to a standard, are the version and revision history updated? |
 
 ## Definition of done
 
@@ -131,3 +133,9 @@ A work item is done only when all of these hold:
 - Releases are tagged `vMAJOR.MINOR.PATCH` ([SemVer](https://semver.org/)) **[target]**.
 - Migrations run before the new application version starts. The previous application version MUST keep working with the new schema. See [data-and-api.md](./data-and-api.md#migrations).
 - Container images are versioned and immutable per release, so rollback is a redeploy.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

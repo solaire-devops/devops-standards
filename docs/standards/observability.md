@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/observability.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Logs, metrics, alerts, dashboards, and health checks for every service |
 | **Last reviewed** | 2026-12-04 |
@@ -57,3 +59,9 @@ The rules for log content and levels are in [general.md](./general.md#logging). 
 - The health route stays cheap, public, and free of detail.
 - Separate liveness (the process is up) from readiness (dependencies are reachable) where the platform supports it.
 - Health checks don't write data and don't call slow dependencies on every request.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft / Active / Deprecated |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/<file>.md` |
 | **Owner** | <name or team> |
 | **Applies to** | <teams, repositories, or systems> |
 | **Last reviewed** | YYYY-MM-DD |
@@ -44,3 +46,11 @@ How adherence is checked: tooling, pipeline gates, or review.
 ## References
 
 - Links to external guidance, tools, or related documents.
+
+## Revision history
+
+Add a row for every meaningful change, in the same pull request as the change. Bump the version using the rules in the [README](../../README.md#versioning). Typo and link fixes don't need a row.
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | YYYY-MM-DD | Full name | Initial draft |

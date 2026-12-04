@@ -6,7 +6,9 @@ They exist so that code written by different people looks the same, is easy to r
 
 | | |
 | --- | --- |
-| **Status** | Draft v0.1, for team review |
+| **Status** | Draft, for team review |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/README.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every repository the team owns |
 | **Last reviewed** | 2026-12-04 |
@@ -109,3 +111,9 @@ These values came from two source projects that differed, or from choices the so
 ## Sources
 
 The rules follow widely used references: [PEP 8](https://peps.python.org/pep-0008/), [PEP 257](https://peps.python.org/pep-0257/), the [Ruff rules](https://docs.astral.sh/ruff/rules/), [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [Semantic Versioning](https://semver.org/), the [Terraform style conventions](https://developer.hashicorp.com/terraform/language/style), [GitHub's guidance on securing workflows](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions), the [Prometheus naming practices](https://prometheus.io/docs/practices/naming/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), the [OWASP Top 10](https://owasp.org/www-project-top-ten/), and the [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/).
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

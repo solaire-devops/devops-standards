@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/nestjs.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | NestJS APIs and background workers |
 | **Last reviewed** | 2026-12-04 |
@@ -118,3 +120,9 @@ Controllers are **thin**. They do four things: validate input (DTOs), declare au
 - Unit-test rules and services next to the code (`*.spec.ts`).
 - Integration-test every endpoint against a real database through the application bootstrap, covering authentication, authorization (allowed and denied), validation errors, the success path, and the audit trail.
 - See [testing.md](./testing.md).
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

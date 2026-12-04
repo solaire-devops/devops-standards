@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/scripting.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Shell scripts, PowerShell, YAML, and JSON |
 | **Last reviewed** | 2026-12-04 |
@@ -50,3 +52,9 @@ Use PowerShell only where it's unavoidable, for example Windows administration.
 - 2-space indentation, double quotes, and no trailing commas. JSON allows no comments. Use JSONC or YAML where comments are needed.
 - Generated records, such as load-test results and API documents, MUST NOT contain secrets. A generator masks sensitive keys such as `api_key` and `password`.
 - Validate JSON files against a schema where one exists.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |

@@ -3,6 +3,8 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
+| **Version** | 0.1 |
+| **Source** | `docs/standards/containers.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Dockerfiles and Compose files |
 | **Last reviewed** | 2026-12-04 |
@@ -33,3 +35,9 @@ Small, reproducible, least-privilege container images. Compose files are for loc
 - Add a `healthcheck` to every service another service depends on, and use `depends_on` with `condition: service_healthy`.
 - Bind published ports to `127.0.0.1` for local-only services.
 - Don't use a Compose file as a production deployment description unless the repository decision says so.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
