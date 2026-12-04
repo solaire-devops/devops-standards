@@ -1,0 +1,9 @@
+# Decisions
+
+Decision records capture the context and reasoning behind a standard, so future readers understand why a rule exists before proposing to change it.
+
+Create a record from the [decision record template](../templates/decision-record-template.md). Number records sequentially, and never renumber or delete them. When a decision is replaced, set the old record to `Superseded` and link to the new one.
+
+| ID | Title | Status | Date |
+| --- | --- | --- | --- |
+| *None yet* | | | |

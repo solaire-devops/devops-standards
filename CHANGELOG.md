@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to the OLG DevOps standards are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/) as described in the [README](README.md#versioning).
+
+## [Unreleased]
+
+### Added
+
+- Initial repository structure: onboarding, standards, governance, decisions, and templates.
+- README, contributing guide, and document templates.
+- Draft engineering standards, generalised from two internal projects: general, version control, testing, security, data and API, TypeScript, React, NestJS, Python, web front end, infrastructure as code, CI/CD, containers, observability, and scripting.
+- Developer workflow guide and an expanded onboarding reading order.
+- Pull request template and project baseline templates.
