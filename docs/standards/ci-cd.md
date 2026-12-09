@@ -3,16 +3,22 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/ci-cd.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Build, test, and deployment pipelines. The examples use GitHub Actions |
 | **Last reviewed** | 2026-12-04 |
-| **Related** | [general.md](./general.md), [version-control.md](./version-control.md), [security.md](./security.md#dependencies-and-supply-chain), [containers.md](./containers.md) |
+| **Related** | [general.md](./general.md), [version-control.md](./version-control.md), [security.md](./security.md#dependencies-and-supply-chain), [containers.md](./containers.md), [change-management.md](./change-management.md), [cloud-access.md](./cloud-access.md) |
 
 ## Purpose
 
 Pipelines are the source of truth for whether a change is safe to merge and release. These rules keep them fast, reproducible, and hard to abuse.
+
+## From pull request to production
+
+![The path of a change: pull request checks, release and a single build, deployment to UAT, the production gate, and deployment to production with health checks and rollback](./diagrams/ci-cd-pipeline.png)
+
+The diagram summarizes this standard together with [version-control.md](./version-control.md), [change-management.md](./change-management.md), and [cloud-access.md](./cloud-access.md). Where they differ, the text wins. Source: [ci-cd-pipeline.svg](./diagrams/ci-cd-pipeline.svg).
 
 ## Pipeline principles
 
@@ -83,3 +89,4 @@ A `.pre-commit-config.yaml` that runs the fast subset locally (formatter, linter
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-09 | Benjie Velarde | Added a diagram of the path from pull request to production |

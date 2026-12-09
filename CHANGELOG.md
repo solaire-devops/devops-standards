@@ -16,4 +16,5 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Draft change management standard: change types, change requests, approval, deployment, emergency changes, and access to production.
 - Draft cloud access standard: AWS roles per user type in UAT and production, pipeline roles, on-request and break-glass access, and guardrails.
 - Diagrams of the production change process and the routes into production, embedded in the change management and cloud access standards.
+- Diagram of the path from pull request to production, embedded in the CI/CD standard.
 - Decision record 0001, change management tool (Proposed): Jira Service Management Standard with a pipeline gate now, and a quote for Premium.
