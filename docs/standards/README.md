@@ -33,6 +33,8 @@ Read [general.md](./general.md) first. Every other document adds to it and never
 | [web-frontend.md](./web-frontend.md) | Plain JavaScript, CSS, HTML, accessibility, performance |
 | [infrastructure-as-code.md](./infrastructure-as-code.md) | Terraform layout, naming, variables, security, delivery |
 | [ci-cd.md](./ci-cd.md) | Pipeline structure and GitHub Actions security |
+| [change-management.md](./change-management.md) | Production changes: change types, change requests, approval, deployment, emergency changes, access to production |
+| [cloud-access.md](./cloud-access.md) | AWS roles per user type in UAT and production, pipeline roles, on-request and break-glass access, guardrails |
 | [containers.md](./containers.md) | Dockerfiles and Compose |
 | [observability.md](./observability.md) | Logs, metrics, alerts, dashboards, health checks |
 | [scripting.md](./scripting.md) | Shell, PowerShell, YAML, and JSON |
@@ -107,6 +109,7 @@ These values came from two source projects that differed, or from choices the so
 | Data fetching and global state in React | No library by default. Adopt through a decision record | One project had deliberately deferred these libraries |
 | Styling approach for web apps | Design tokens with plain CSS | One project deferred a utility CSS framework |
 | Python version floor | Set per repository and recorded in tool config | One source pinned 3.10 |
+| Change management tool and change approver | To be named. See [change-management.md](./change-management.md#approval) | Neither source covered change management |
 
 ## Sources
 

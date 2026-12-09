@@ -13,3 +13,5 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Pull request template and project baseline templates.
 - Document versions, `Source` rows, and revision history tables for standards and governance documents.
 - Publishing to Confluence guidance in CONTRIBUTING.md.
+- Draft change management standard: change types, change requests, approval, deployment, emergency changes, and access to production.
+- Draft cloud access standard: AWS roles per user type in UAT and production, pipeline roles, on-request and break-glass access, and guardrails.

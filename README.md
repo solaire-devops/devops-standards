@@ -45,7 +45,7 @@ Normative documents describing what the team does. Start with the [index](docs/s
 | Every repository | [General](docs/standards/general.md), [Version control and review](docs/standards/version-control.md), [Testing](docs/standards/testing.md), [Security and privacy](docs/standards/security.md) |
 | Languages and frameworks | [TypeScript](docs/standards/typescript.md), [React](docs/standards/react.md), [NestJS](docs/standards/nestjs.md), [Python](docs/standards/python.md), [Web front end](docs/standards/web-frontend.md) |
 | Data and APIs | [Data and API design](docs/standards/data-and-api.md) |
-| Operations | [Infrastructure as code](docs/standards/infrastructure-as-code.md), [CI/CD](docs/standards/ci-cd.md), [Containers](docs/standards/containers.md), [Observability](docs/standards/observability.md), [Scripting](docs/standards/scripting.md) |
+| Operations | [Infrastructure as code](docs/standards/infrastructure-as-code.md), [CI/CD](docs/standards/ci-cd.md), [Change management](docs/standards/change-management.md), [Cloud access](docs/standards/cloud-access.md), [Containers](docs/standards/containers.md), [Observability](docs/standards/observability.md), [Scripting](docs/standards/scripting.md) |
 
 The standards are generic. They name no internal project, folder layout, or product, so they can be adopted by any repository the team owns. Proposed defaults that need a team decision are listed under [Open decisions](docs/standards/README.md#open-decisions).
 
