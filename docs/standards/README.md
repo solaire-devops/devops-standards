@@ -109,7 +109,7 @@ These values came from two source projects that differed, or from choices the so
 | Data fetching and global state in React | No library by default. Adopt through a decision record | One project had deliberately deferred these libraries |
 | Styling approach for web apps | Design tokens with plain CSS | One project deferred a utility CSS framework |
 | Python version floor | Set per repository and recorded in tool config | One source pinned 3.10 |
-| Change management tool and change approver | To be named. See [change-management.md](./change-management.md#approval) | Neither source covered change management |
+| Change management tool and change approver | Jira Service Management, proposed in [decision 0001](../decisions/0001-change-management-tool.md). Change approver to be named. See [change-management.md](./change-management.md#approval) | Neither source covered change management |
 
 ## Sources
 

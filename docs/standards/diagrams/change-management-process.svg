@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1354" viewBox="0 0 1240 1354" font-family="Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="24" font-weight="700" text-anchor="start" fill="#202124" >Production change process</text>
+<text x="40" y="70" font-size="14" font-weight="normal" text-anchor="start" fill="#5F6368" >Summary of change-management.md. The standard&#x27;s text is authoritative.</text>
+<rect x="450" y="96" width="340" height="44" rx="22" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.6"/>
+<text x="620" y="124" font-size="15" font-weight="600" text-anchor="middle" fill="#202124" >A production change is needed</text>
+<path d="M620,140 L620,172.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polygon points="620,172.0 770.0,232 620,292.0 470.0,232" fill="#FFF8E1" stroke="#B7791F" stroke-width="1.6"/>
+<text x="620" y="213.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Restoring service or</text>
+<text x="620" y="232.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >closing an exploited</text>
+<text x="620" y="251.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >vulnerability?</text>
+<path d="M620,292.0 L620,332.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="632" y="316.0" font-size="13" font-weight="600" text-anchor="start" fill="#3C4043" >No</text>
+<polygon points="620,332.0 770.0,392 620,452.0 470.0,392" fill="#FFF8E1" stroke="#B7791F" stroke-width="1.6"/>
+<text x="620" y="383.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >On the approved list</text>
+<text x="620" y="402.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >of standard changes?</text>
+<path d="M470.0,232 L210,232 L210,340" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="340.0" y="222" font-size="13" font-weight="600" text-anchor="middle" fill="#3C4043" >Yes</text>
+<rect x="40.0" y="308" width="145.6" height="24" rx="12" fill="#C62828"/>
+<text x="112.8" y="325" font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF" >Emergency change</text>
+<rect x="40.0" y="340" width="340" height="100" rx="10" fill="#FDECEA" stroke="#C62828" stroke-width="1.6"/>
+<text x="210" y="364" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Emergency approver approves in writing:</text>
+<text x="210" y="383" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >the DevOps lead or DevSecOps lead who</text>
+<text x="210" y="402" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >isn&#x27;t making the change. IT Director as</text>
+<text x="210" y="421" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >fallback</text>
+<path d="M210,440 L210,474" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="40.0" y="474" width="340" height="62" rx="10" fill="#FDECEA" stroke="#C62828" stroke-width="1.6"/>
+<text x="210" y="498" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Make the change. Tell the DevSecOps lead</text>
+<text x="210" y="517" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >if it closes a vulnerability</text>
+<path d="M210,536 L210,570" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="40.0" y="570" width="340" height="62" rx="10" fill="#FDECEA" stroke="#C62828" stroke-width="1.6"/>
+<text x="210" y="594" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Raise a retrospective change request</text>
+<text x="210" y="613" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >within one business day</text>
+<path d="M210,632 L210,666" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="40.0" y="666" width="340" height="62" rx="10" fill="#FDECEA" stroke="#C62828" stroke-width="1.6"/>
+<text x="210" y="690" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Bring any console fix back into code</text>
+<text x="210" y="709" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >before the next normal change</text>
+<path d="M770.0,392 L1030,392 L1030,500" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="900.0" y="382" font-size="13" font-weight="600" text-anchor="middle" fill="#3C4043" >Yes</text>
+<rect x="860.0" y="468" width="138.0" height="24" rx="12" fill="#1E7E34"/>
+<text x="929.0" y="485" font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF" >Standard change</text>
+<rect x="860.0" y="500" width="340" height="62" rx="10" fill="#E6F4EA" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="1030" y="524" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Make the change through the pipeline or</text>
+<text x="1030" y="543" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >the DevOpsOperator role</text>
+<path d="M1030,562 L1030,596" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="860.0" y="596" width="340" height="43" rx="10" fill="#E6F4EA" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="1030" y="620" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Record it in the change management tool</text>
+<path d="M620,452.0 L620,500" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="632" y="476.0" font-size="13" font-weight="600" text-anchor="start" fill="#3C4043" >No</text>
+<rect x="440" y="468" width="122.8" height="24" rx="12" fill="#1A56DB"/>
+<text x="501.4" y="485" font-size="13" font-weight="600" text-anchor="middle" fill="#FFFFFF" >Normal change</text>
+<rect x="440.0" y="500" width="360" height="62" rx="10" fill="#E8F0FE" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="620" y="524" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Build and test. Deploy to UAT with the</text>
+<text x="620" y="543" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >artifact that will go to production</text>
+<path d="M620,562 L620,596" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="440.0" y="596" width="360" height="43" rx="10" fill="#E8F0FE" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="620" y="620" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Product owner accepts UAT</text>
+<path d="M620,639 L620,673" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="440.0" y="673" width="360" height="81" rx="10" fill="#E8F0FE" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="620" y="697" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Raise the change request with the release</text>
+<text x="620" y="716" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >package, at least two business days before</text>
+<text x="620" y="735" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >the window</text>
+<path d="M620,754 L620,788" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="440.0" y="788" width="360" height="81" rx="10" fill="#E8F0FE" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="620" y="812" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Sign-off: product owner, DevOps lead</text>
+<text x="620" y="831" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >(DevSecOps lead if the DevOps lead wrote the</text>
+<text x="620" y="850" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >change), and change approver</text>
+<path d="M620,869 L620,903" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="440.0" y="903" width="360" height="81" rx="10" fill="#E8F0FE" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="620" y="927" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >A DevOps member who didn&#x27;t start the</text>
+<text x="620" y="946" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >pipeline run approves it. Deploy in the</text>
+<text x="620" y="965" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >approved window</text>
+<path d="M620,984 L620,1018" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polygon points="620,1018.0 740.0,1068 620,1118.0 500.0,1068" fill="#FFF8E1" stroke="#B7791F" stroke-width="1.6"/>
+<text x="620" y="1059.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Health checks</text>
+<text x="620" y="1078.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >pass?</text>
+<path d="M740,1068 L860.0,1068" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="800.0" y="1058" font-size="13" font-weight="600" text-anchor="middle" fill="#3C4043" >No</text>
+<rect x="860.0" y="1035" width="340" height="62" rx="10" fill="#FFF3E0" stroke="#E65100" stroke-width="1.6"/>
+<text x="1030" y="1059" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Roll back as planned. No further approval</text>
+<text x="1030" y="1078" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >needed</text>
+<path d="M1030,1097 L1030,1131" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="860.0" y="1131" width="340" height="43" rx="10" fill="#FFF3E0" stroke="#E65100" stroke-width="1.6"/>
+<text x="1030" y="1155" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Review: what happened and what will change</text>
+<path d="M620,1118 L620,1230" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="632" y="1142" font-size="13" font-weight="600" text-anchor="start" fill="#3C4043" >Yes</text>
+<path d="M210,728 L210,1230" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1030,1174 L1030,1230" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1200.0,616 L1216,616 L1216,1256 L1200,1256" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="40" y="1230" width="1160" height="52" rx="26" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.6"/>
+<text x="620.0" y="1262" font-size="15" font-weight="600" text-anchor="middle" fill="#202124" >Close the change request with its outcome: successful, rolled back, or failed</text>
+<text x="40" y="1326" font-size="13" font-weight="normal" text-anchor="start" fill="#5F6368" >A production change made without approval is an unauthorized change, handled as an incident: reported, reviewed, then reverted or approved retrospectively.</text>
+</svg>

@@ -35,6 +35,12 @@ Not covered: changes to development, test, and UAT environments. These follow th
 4. **Always reversible, or knowingly not.** Every change has a tested way back, or says clearly that it has none and why that's acceptable.
 5. **The same rules for everyone.** Internal teams and third parties follow this standard in the same way.
 
+## Process at a glance
+
+![Production change process: emergency, normal, and standard changes, from request to a closed change request](./diagrams/change-management-process.png)
+
+The diagram summarizes the rules below. Where they differ, the text wins. Source: [change-management-process.svg](./diagrams/change-management-process.svg).
+
 ## Standard
 
 Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rules).
@@ -73,7 +79,7 @@ Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rul
    | DevOps lead, or the DevSecOps lead when the DevOps lead wrote the change | The technical plan, the rollback plan, and operational readiness |
    | Change approver | The change fits the organization's change schedule and risk appetite |
 
-   *TODO: name the change management tool, the change approver role, and whether a change advisory board reviews high-risk changes.*
+   The change management tool is proposed in [0001. Change management tool](../decisions/0001-change-management-tool.md): Jira Service Management. *TODO: name the change approver role, and whether a change advisory board reviews high-risk changes.*
 2. The author of a change **MUST NOT** be its only technical approver.
 3. Approval is recorded in the change management tool. A message in chat or email isn't a record. Copy it into the change request.
 4. The organization **MAY** set change freeze periods, for example around peak business events. During a freeze, only emergency changes go ahead.

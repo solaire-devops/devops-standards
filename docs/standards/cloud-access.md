@@ -27,6 +27,12 @@ Not covered: development and sandbox accounts, which are set per team or engagem
 3. **Production changes go through the pipeline.** Standing human access to production is read-only or limited to routine operations. Broader access is temporary and approved.
 4. **Guardrails apply to everyone.** Service control policies limit every role, so a wrongly widened permission set can't switch off logging or bypass the pipeline.
 
+## Routes into production
+
+![Five routes into the production account: read-only roles, the production pipeline, standard changes, on-request elevation, and the break-glass identity](./diagrams/production-access-routes.png)
+
+The diagram summarizes the rules below. Where they differ, the text wins. Source: [production-access-routes.svg](./diagrams/production-access-routes.svg).
+
 ## Standard
 
 Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rules).
