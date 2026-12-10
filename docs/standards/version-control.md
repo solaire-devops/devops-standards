@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/version-control.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every change to every repository, by people and by AI assistants |
-| **Last reviewed** | 2026-12-04 |
+| **Last reviewed** | 2026-12-10 |
 | **Related** | [general.md](./general.md), [ci-cd.md](./ci-cd.md), [pull request template](../templates/pull-request-template.md) |
 
 ## Purpose
@@ -17,10 +17,16 @@ A consistent way to branch, commit, review, and release, so history is readable,
 ## Branching model
 
 - **`main`** is the release branch. **`develop`** is the integration branch.
-- Changes arrive through pull requests with passing CI, never by direct push. Branch protection enforces this: required CI, required review, no force-push **[automated]**.
-- **Branch from `develop`.** A production hotfix branches from `main` and is merged back into both.
-- Keep branches short-lived (days, not weeks) and update them from `develop` often. One branch, one purpose.
+- **Application code repositories MUST have both `main` and `develop`.** Both are long-lived and protected, and neither is deleted.
+- **Documentation-only repositories**, such as this standards repository, **MAY** omit `develop`. Their only long-lived branch is `main`, which is protected.
+- Changes arrive through pull requests with passing CI, never by direct push. Branch protection on every long-lived branch enforces this: required CI, required review, no force-push, no deletion **[automated]**.
+- **Branch from `develop`**, or from `main` in a repository without `develop`. A production hotfix branches from `main` and merges into `main`. Then `main` is merged back into `develop`, so `develop` always contains everything on `main`.
+- Keep branches short-lived (days, not weeks) and update them often from the branch they started from. One branch, one purpose.
 - Which branch may change which environment is defined in one place, in the repository's pipeline configuration. Don't restate it in documents. See [ci-cd.md](./ci-cd.md#environments-and-promotion).
+
+![Branching model: two feature branches from develop, one rebased after the other merges, a release merged into main, and a hotfix merged into main and back into develop](./diagrams/branching-model.png)
+
+The diagram summarizes the rules in this section, [Updating your branch](#updating-your-branch), and [Merge methods](#merge-methods). Where they differ, the text wins. Source: [branching-model.svg](./diagrams/branching-model.svg).
 
 ### Branch names
 
@@ -35,6 +41,118 @@ A consistent way to branch, commit, review, and release, so history is readable,
 | `chore/` | Tooling, dependencies, CI | `chore/eslint-complexity-rules` |
 | `hotfix/` | An urgent production fix, from `main` | `hotfix/session-cookie-flags` |
 | `release/` | Release preparation, where the repository uses release branches | `release/1.4.0` |
+
+### Updating your branch
+
+When other pull requests merge into `develop` while you're working, your branch falls behind and may conflict. Bring it up to date at least once a day while it's open, and again before you ask for review.
+
+There are two ways to do it. **Rebase** replays your commits on top of the latest `develop`, which rewrites your branch's history. **Merge** adds a commit to your branch that brings in the latest `develop`, and rewrites nothing. Because pull requests are squash-merged, either way your change lands on `develop` as one commit. The choice only affects how you resolve conflicts and what the reviewer sees.
+
+The base is the branch you started from: `develop` for most branches, and `main` for a hotfix or in a repository without `develop`.
+
+#### Which to use
+
+| Situation | Use | Why |
+| --- | --- | --- |
+| Only you have pushed commits to the branch. This is the usual case, even when other people's branches also started from `develop` | **Rebase** | The pull request shows only your changes, and you resolve conflicts one commit at a time |
+| Someone else has pushed commits to the same branch | **Merge** | A rebase rewrites the commits they have locally, and they would have to recover their copy |
+| A reviewer has checked out your branch, or a review with many comments is in progress | **Merge** | A rebase changes the commits the reviewer is looking at |
+| A rebase keeps stopping on the same conflict in commit after commit | **Merge**, or squash your own commits into one and then rebase | One conflict resolution instead of many |
+| You aren't sure which applies | **Merge** | It's always safe. The squash merge removes the extra commit from `develop` |
+| The branch is `main` or `develop` | **Never rebase** | They are shared by everyone. Branch protection blocks force-pushes to them |
+
+Rules for both:
+
+- Fetch first, and update from the remote branch (`origin/develop`), not from a local copy that may be out of date.
+- After resolving conflicts, run the tests locally before you push. CI runs them again on the push.
+- After a rebase, push with `git push --force-with-lease`, **never** `git push --force`. `--force-with-lease` refuses to push if the remote branch has commits you haven't fetched, so you can't overwrite someone else's work.
+- Don't rebase a branch someone else has pushed to, even if you're sure they've finished.
+
+#### Example 1: rebase your own branch
+
+Two developers start stories from `develop` on the same day:
+
+- Developer 1 creates `feature/abc-123-user-deactivation`.
+- Developer 2 creates `feature/abc-124-audit-export`.
+
+Both stories change the same service. Developer 2's pull request merges first, so Developer 1's branch is now behind `develop` and conflicts with it.
+
+Developer 1 is the only person who has pushed to their branch, so they rebase:
+
+```bash
+git fetch origin
+git switch feature/abc-123-user-deactivation
+git rebase origin/develop
+```
+
+Git stops at the first commit that conflicts. Developer 1 fixes the files it lists, then continues:
+
+```bash
+git add <the files you fixed>
+git rebase --continue
+```
+
+They repeat this until the rebase finishes. To give up and return the branch to how it was before the rebase, they run `git rebase --abort`.
+
+Then they run the tests and push:
+
+```bash
+git push --force-with-lease
+```
+
+The pull request now shows only Developer 1's changes, on top of the current `develop`.
+
+#### Example 2: merge into a shared branch
+
+Developer 1 and Developer 3 pair on `feature/abc-130-billing-retry`, and both push commits to it. A pull request from another story merges into `develop` and conflicts with their branch.
+
+Developer 3 has commits on the branch, so Developer 1 merges instead of rebasing:
+
+```bash
+git fetch origin
+git switch feature/abc-130-billing-retry
+git pull                       # get Developer 3's latest commits first
+git merge origin/develop
+```
+
+If there are conflicts, Developer 1 fixes the files, then completes the merge:
+
+```bash
+git add <the files you fixed>
+git commit
+```
+
+To give up instead, they run `git merge --abort`.
+
+Then they run the tests and push normally:
+
+```bash
+git push
+```
+
+Developer 3 gets the merge with an ordinary `git pull`. Nothing was rewritten, so their copy of the branch still matches.
+
+GitHub's **Update branch** button on a pull request does the same merge. Use it when there are no conflicts and you don't need to test locally first.
+
+#### Example 3: a hotfix
+
+A hotfix branch starts from `main`. If another hotfix merges into `main` first, update from `main`, not from `develop`. The same table applies:
+
+```bash
+git fetch origin
+git rebase origin/main
+git push --force-with-lease
+```
+
+#### Fewer conflicts
+
+How you update matters less than how often conflicts happen in the first place:
+
+- Keep pull requests small and branches short-lived. See [Pull requests](#pull-requests).
+- Update your branch every day, so each conflict is small.
+- Tell the team before changing shared hot spots, such as migrations, route tables, and shared configuration.
+- Keep mass reformatting and renaming in their own pull requests.
+- Run `git config --global rerere.enabled true`. Git then remembers how you resolved a conflict and applies the same resolution when it meets that conflict again.
 
 ## Commits
 
@@ -74,14 +192,28 @@ AI assistants follow the same rules as people. A commit created with AI assistan
 
 - **Small and focused.** Aim for under about 400 changed lines, excluding generated files, lockfiles, and snapshots. If a change can't be reviewed in about 30 minutes, split it into a reviewable sequence (schema first, then API, then UI) or explain why it can't be.
 - **Title** follows the commit format, because the squashed commit takes it.
-- **Base** is `develop`, or `main` for a hotfix.
+- **Base** is `develop`, or `main` for a hotfix or in a repository without `develop`.
 - **Description** uses the [pull request template](../templates/pull-request-template.md). It states what changed and why, links the work item or decision, lists how it was tested with the exact commands and their results, notes risks and rollback, shows screenshots for UI changes, and answers the [security questions](./security.md#reviewing-for-security) where they apply.
 - **Draft until ready.** Mark it ready when CI is green and you have reviewed your own diff.
 - **CI must pass.** Don't merge red. Don't skip hooks or checks to get green. Fix the cause.
-- **Merge with squash**, so `develop` keeps one commit per pull request. The author doesn't merge their own change without an approving review **[automated]** through branch protection.
+- **Merge with the method for the pull request's type.** See [Merge methods](#merge-methods). The author doesn't merge their own change without an approving review **[automated]** through branch protection.
 - Delete the branch after merge.
 - Update documentation in the same pull request.
 - Don't claim a change is "verified" without evidence. State the commands you ran and what they showed.
+
+### Merge methods
+
+| Pull request | From | Into | Method |
+| --- | --- | --- | --- |
+| Feature, fix, refactor, chore, docs | A working branch | `develop`, or `main` in a repository without `develop` | **Squash** |
+| Hotfix | `hotfix/` branch | `main` | **Squash** |
+| Release | `develop` | `main` | **Merge commit** |
+| Back-merge after a hotfix | `main` | `develop` | **Merge commit** |
+
+Squashing gives each piece of work one commit on the trunk, with the pull request title as its message. Release pull requests and back-merges use a merge commit instead, because squashing them would give `main` commits that `develop` doesn't have. The two branches would then drift apart, and every later release and back-merge would conflict.
+
+- Enable squash merging and merge commits in the repository settings. Disable rebase merging.
+- The reviewer checks that the merge method matches this table **[review]**.
 
 ## Code review
 
@@ -129,7 +261,7 @@ A work item is done only when all of these hold:
 
 ## Releases
 
-- `main` is released from `develop` by a pull request that lists the included work and any manual steps (migrations, configuration, secrets).
+- `main` is released from `develop` by a pull request, merged with a merge commit, that lists the included work and any manual steps (migrations, configuration, secrets). In a repository without `develop`, a release is a tag on `main`.
 - Releases are tagged `vMAJOR.MINOR.PATCH` ([SemVer](https://semver.org/)) **[target]**.
 - Migrations run before the new application version starts. The previous application version MUST keep working with the new schema. See [data-and-api.md](./data-and-api.md#migrations).
 - Container images are versioned and immutable per release, so rollback is a redeploy.
@@ -139,3 +271,4 @@ A work item is done only when all of these hold:
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-10 | Benjie Velarde | Application code repositories must keep protected `main` and `develop` branches. Documentation-only repositories may omit `develop`. Added when to rebase and when to merge to update a branch, with examples. Release pull requests and back-merges use a merge commit. Added a branching model diagram |

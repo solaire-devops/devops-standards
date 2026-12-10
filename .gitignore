@@ -13,3 +13,6 @@ desktop.ini
 # Local scratch
 *.tmp
 *.bak
+
+# Personal working notes and brainstorming. Never committed.
+local/

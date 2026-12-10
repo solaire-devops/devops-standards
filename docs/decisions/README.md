@@ -6,4 +6,5 @@ Create a record from the [decision record template](../templates/decision-record
 
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
-| *None yet* | | | |
+| [0001](./0001-change-management-tool.md) | Change management tool | Proposed | 2026-12-09 |
+| [0002](./0002-dynamic-application-security-testing.md) | Dynamic application security testing | Proposed | 2026-12-09 |

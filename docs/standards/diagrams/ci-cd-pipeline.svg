@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1273.5" viewBox="0 0 1400 1273.5" font-family="Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="24" font-weight="700" text-anchor="start" fill="#202124" >From pull request to production</text>
+<text x="40" y="70" font-size="14" font-weight="normal" text-anchor="start" fill="#5F6368" >Summary of ci-cd.md, version-control.md, change-management.md, and cloud-access.md. The standards&#x27; text is authoritative.</text>
+<rect x="1070" y="30" width="48" height="20" rx="10" fill="#202124"/>
+<text x="1094" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<text x="1128" y="45" font-size="14" font-weight="normal" text-anchor="start" fill="#3C4043" >Blocks the pipeline when it fails</text>
+<rect x="40" y="100" width="1320" height="190" rx="12" fill="#F3F7FE" stroke="#1A56DB" stroke-opacity="0.35"/>
+<text x="56" y="130" font-size="15" font-weight="700" text-anchor="start" fill="#1A56DB" >Pull request</text>
+<rect x="210.0" y="124" width="251.5" height="114" rx="10" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="335.75" y="178.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Open a small pull request with</text>
+<text x="335.75" y="197.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >the template filled in</text>
+<rect x="501.5" y="124" width="251.5" height="114" rx="10" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="627.25" y="178.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Format, lint, unit tests, and</text>
+<text x="627.25" y="197.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >integration tests</text>
+<rect x="693.0" y="114" width="48" height="20" rx="10" fill="#1A56DB"/>
+<text x="717.0" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M461.5,181.0 L501.5,181.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="793.0" y="124" width="251.5" height="114" rx="10" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="918.75" y="159.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Security scans: SAST,</text>
+<text x="918.75" y="178.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >dependencies, secrets,</text>
+<text x="918.75" y="197.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >infrastructure policy,</text>
+<text x="918.75" y="216.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >workflows</text>
+<rect x="984.5" y="114" width="48" height="20" rx="10" fill="#1A56DB"/>
+<text x="1008.5" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M753.0,181.0 L793.0,181.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1084.5" y="124" width="251.5" height="114" rx="10" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.6"/>
+<text x="1210.25" y="178.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Approving review, and the one</text>
+<text x="1210.25" y="197.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >required status check passes</text>
+<rect x="1276.0" y="114" width="48" height="20" rx="10" fill="#1A56DB"/>
+<text x="1300.0" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M1044.5,181.0 L1084.5,181.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="210" y="264" font-size="13" font-weight="600" text-anchor="start" fill="#1A56DB" >Failing gates block merge. Test coverage is reported, not gated.</text>
+<rect x="40" y="330" width="1320" height="171" rx="12" fill="#F6F7F8" stroke="#5F6368" stroke-opacity="0.35"/>
+<text x="56" y="360" font-size="15" font-weight="700" text-anchor="start" fill="#5F6368" >Release and build</text>
+<rect x="210.0" y="354" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.6"/>
+<text x="335.75" y="398.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Squash-merge to the protected</text>
+<text x="335.75" y="417.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >branch</text>
+<rect x="501.5" y="354" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.6"/>
+<text x="627.25" y="389.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Release pull request lists the</text>
+<text x="627.25" y="408.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >work, migrations, and</text>
+<text x="627.25" y="427.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >configuration</text>
+<path d="M461.5,401.5 L501.5,401.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="793.0" y="354" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.6"/>
+<text x="918.75" y="389.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Tag vMAJOR.MINOR.PATCH and</text>
+<text x="918.75" y="408.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >build once: a versioned,</text>
+<text x="918.75" y="427.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >immutable artifact</text>
+<path d="M753.0,401.5 L793.0,401.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1084.5" y="354" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.6"/>
+<text x="1210.25" y="408.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Scan the built image</text>
+<rect x="1276.0" y="344" width="48" height="20" rx="10" fill="#5F6368"/>
+<text x="1300.0" y="358" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M1044.5,401.5 L1084.5,401.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1210.25,238 L1210.25,320 L335.75,320 L335.75,354" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="210" y="475" font-size="13" font-weight="600" text-anchor="start" fill="#5F6368" >The artifact is never rebuilt. UAT and production get the same one.</text>
+<rect x="40" y="541" width="1320" height="152" rx="12" fill="#F1F8F3" stroke="#1E7E34" stroke-opacity="0.35"/>
+<text x="56" y="571" font-size="15" font-weight="700" text-anchor="start" fill="#1E7E34" >UAT</text>
+<rect x="210.0" y="565" width="251.5" height="76" rx="10" fill="#FFFFFF" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="335.75" y="600.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Pipeline assumes the UAT</text>
+<text x="335.75" y="619.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >deployment role through OIDC</text>
+<rect x="501.5" y="565" width="251.5" height="76" rx="10" fill="#FFFFFF" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="627.25" y="609.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Deploy the artifact to UAT</text>
+<path d="M461.5,603.0 L501.5,603.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="793.0" y="565" width="251.5" height="76" rx="10" fill="#FFFFFF" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="918.75" y="600.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >End-to-end tests and ZAP</text>
+<text x="918.75" y="619.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >baseline scan (DAST)</text>
+<rect x="984.5" y="555" width="48" height="20" rx="10" fill="#1E7E34"/>
+<text x="1008.5" y="569" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M753.0,603.0 L793.0,603.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1084.5" y="565" width="251.5" height="76" rx="10" fill="#FFFFFF" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="1210.25" y="609.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Product owner accepts UAT</text>
+<rect x="1276.0" y="555" width="48" height="20" rx="10" fill="#1E7E34"/>
+<text x="1300.0" y="569" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M1044.5,603.0 L1084.5,603.0" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1210.25,449 L1210.25,531 L335.75,531 L335.75,565" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="210" y="667" font-size="13" font-weight="600" text-anchor="start" fill="#1E7E34" >Dynamic analysis runs against UAT only, never production.</text>
+<rect x="40" y="733" width="1320" height="171" rx="12" fill="#FFFBF0" stroke="#B7791F" stroke-opacity="0.35"/>
+<text x="56" y="763" font-size="15" font-weight="700" text-anchor="start" fill="#B7791F" >Production gate</text>
+<rect x="210.0" y="757" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<text x="335.75" y="801.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Change request approved in the</text>
+<text x="335.75" y="820.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >change management tool</text>
+<rect x="401.5" y="747" width="48" height="20" rx="10" fill="#B7791F"/>
+<text x="425.5" y="761" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<rect x="501.5" y="757" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<text x="627.25" y="801.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Pipeline checks the change</text>
+<text x="627.25" y="820.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >request before deploying</text>
+<rect x="693.0" y="747" width="48" height="20" rx="10" fill="#B7791F"/>
+<text x="717.0" y="761" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M461.5,804.5 L501.5,804.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="793.0" y="757" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<text x="918.75" y="792.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >A DevOps member who didn&#x27;t</text>
+<text x="918.75" y="811.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >start the run approves the</text>
+<text x="918.75" y="830.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >production environment</text>
+<rect x="984.5" y="747" width="48" height="20" rx="10" fill="#B7791F"/>
+<text x="1008.5" y="761" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF" >GATE</text>
+<path d="M753.0,804.5 L793.0,804.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1084.5" y="757" width="251.5" height="95" rx="10" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<text x="1210.25" y="792.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Pipeline assumes the</text>
+<text x="1210.25" y="811.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >production deployment role</text>
+<text x="1210.25" y="830.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >through OIDC</text>
+<path d="M1044.5,804.5 L1084.5,804.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1210.25,641 L1210.25,723 L335.75,723 L335.75,757" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="210" y="878" font-size="13" font-weight="600" text-anchor="start" fill="#B7791F" >No approved change request, no production deployment.</text>
+<rect x="40" y="944" width="1320" height="267.5" rx="12" fill="#FDF5F5" stroke="#C62828" stroke-opacity="0.35"/>
+<text x="56" y="974" font-size="15" font-weight="700" text-anchor="start" fill="#C62828" >Production</text>
+<path d="M1210.25,852 L1210.25,934 L335.75,934 L335.75,968" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="210.0" y="968" width="251.5" height="81" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1.6"/>
+<text x="335.75" y="990.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Run migrations. The previous</text>
+<text x="335.75" y="1009.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >version keeps working with the</text>
+<text x="335.75" y="1028.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >new schema</text>
+<rect x="501.5" y="968" width="251.5" height="81" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1.6"/>
+<text x="627.25" y="999.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Deploy the same artifact that</text>
+<text x="627.25" y="1018.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >passed UAT</text>
+<path d="M461.5,1008.5 L501.5,1008.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polygon points="918.75,960.5 1018.75,1008.5 918.75,1056.5 818.75,1008.5" fill="#FFF8E1" stroke="#B7791F" stroke-width="1.6"/>
+<text x="918.75" y="999.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Health checks</text>
+<text x="918.75" y="1018.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >pass?</text>
+<path d="M753.0,1008.5 L818.75,1008.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1084.5" y="975.5" width="251.5" height="62" rx="10" fill="#FFFFFF" stroke="#1E7E34" stroke-width="1.6"/>
+<text x="1210.25" y="997.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Close the change request as</text>
+<text x="1210.25" y="1016.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >successful</text>
+<path d="M1018.75,1008.5 L1084.5,1008.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1051.625" y="998.5" font-size="13" font-weight="600" text-anchor="middle" fill="#3C4043" >Yes</text>
+<rect x="793.0" y="1106.5" width="251.5" height="81" rx="10" fill="#FFFFFF" stroke="#E65100" stroke-width="1.6"/>
+<text x="918.75" y="1128.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >Roll back: redeploy the</text>
+<text x="918.75" y="1147.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >previous artifact. Close as</text>
+<text x="918.75" y="1166.5" font-size="14" font-weight="normal" text-anchor="middle" fill="#202124" >rolled back, then review</text>
+<path d="M918.75,1056.5 L918.75,1106.5" fill="none" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="930.75" y="1086.5" font-size="13" font-weight="600" text-anchor="start" fill="#3C4043" >No</text>
+<text x="40" y="1247.5" font-size="13" font-weight="normal" text-anchor="start" fill="#5F6368" >Which branch may deploy to which environment is defined only in the pipeline configuration, so this diagram doesn&#x27;t name branches.</text>
+</svg>
