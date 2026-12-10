@@ -4,7 +4,7 @@ Decision records capture the context and reasoning behind a standard, so future 
 
 Create a record from the [decision record template](../templates/decision-record-template.md). Number records sequentially, and never renumber or delete them. When a decision is replaced, set the old record to `Superseded` and link to the new one.
 
-An [exception](../governance/README.md#exceptions) is recorded here too, from the [exception record template](../templates/exception-record-template.md). Its title starts with `Exception:`, and the record carries the expiry date. A renewal is a new record that supersedes the old one; an exception that lapses is set to `Expired`, with the outcome recorded in it.
+An [exception](../governance/README.md#exceptions) is recorded here too, from the [exception record template](../templates/exception-record-template.md). Its title starts with `Exception:`, and the record carries the expiry date. A renewal is a new record that supersedes the old one; an exception that lapses is set to `Expired`, with the outcome recorded in it. `Expired` applies to exceptions only; a refused request is `Rejected`, as for any decision.
 
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |

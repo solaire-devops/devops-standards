@@ -88,7 +88,7 @@ The grantor MUST NOT be the requester. The record states what is excepted, why, 
 
 ### Exceptions for a finding
 
-An exception for a vulnerability finding follows the same granting rules and expiry, but its record lives in the work tracker with the other findings, because it is triaged, closed, and reported there. See [vulnerability-management.md](../standards/vulnerability-management.md#exceptions).
+An exception for a vulnerability finding is granted and expires under the rules in vulnerability-management.md, not the table above: the DevSecOps lead or the Cyber Security Manager approves it by severity, and it expires in 90 or 30 days. The renewal limit in [Renewing and expiring](#renewing-and-expiring) applies too, with the renewal recorded in the tracker instead of as a new decision record. Its record lives in the work tracker with the other findings, because it is triaged, closed, and reported there. See [vulnerability-management.md](../standards/vulnerability-management.md#exceptions).
 
 ## Compliance
 

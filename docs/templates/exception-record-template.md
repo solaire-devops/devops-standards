@@ -4,7 +4,7 @@ An exception lets a rule be broken in one scope until a date. Record it as a num
 
 | | |
 | --- | --- |
-| **Status** | Proposed / Accepted / Expired / Superseded by NNNN |
+| **Status** | Proposed / Accepted / Rejected / Expired / Superseded by NNNN |
 | **Date** | YYYY-MM-DD |
 | **Requested by** | <name or role> |
 | **Applies to** | <one repository, system, team, or environment> |
