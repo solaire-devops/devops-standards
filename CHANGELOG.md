@@ -22,4 +22,5 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Version control standard: application code repositories must keep protected `main` and `develop` branches. Documentation-only repositories may omit `develop`.
 - Version control standard: when to rebase and when to merge to bring a branch up to date, with worked examples.
 - Version control standard: merge methods by pull request type. Release pull requests and back-merges after a hotfix use a merge commit. Added a branching model diagram.
+- Draft vulnerability management standard: finding sources, triage, severity, remediation deadlines, exceptions, tracking, reporting, and SBOM. Added a process diagram.
 - Decision record 0001, change management tool (Proposed): Jira Service Management Standard with a pipeline gate now, and a quote for Premium.
