@@ -12,6 +12,7 @@ Diagrams embedded in the standards. Each one has two files:
 | [change-management-process](./change-management-process.svg) | [change-management.md](../change-management.md#process-at-a-glance) |
 | [production-access-routes](./production-access-routes.svg) | [cloud-access.md](../cloud-access.md#routes-into-production) |
 | [ci-cd-pipeline](./ci-cd-pipeline.svg) | [ci-cd.md](../ci-cd.md#from-pull-request-to-production) |
+| [branching-model](./branching-model.svg) | [version-control.md](../version-control.md#branching-model) |
 
 ## Updating a diagram
 
