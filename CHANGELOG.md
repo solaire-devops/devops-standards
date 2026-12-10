@@ -24,3 +24,4 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Version control standard: merge methods by pull request type. Release pull requests and back-merges after a hotfix use a merge commit. Added a branching model diagram.
 - Draft vulnerability management standard: finding sources, triage, severity, remediation deadlines, exceptions, tracking, reporting, and SBOM. Added a process diagram.
 - Decision record 0001, change management tool (Proposed): Jira Service Management Standard with a pipeline gate now, and a quote for Premium.
+- Decision record 0003, operating model for production control (Proposed): who controls and accesses what, with the vendor or an internal team as the Development team, and a phased transition from today. For discussion.

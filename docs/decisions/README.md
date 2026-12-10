@@ -8,3 +8,4 @@ Create a record from the [decision record template](../templates/decision-record
 | --- | --- | --- | --- |
 | [0001](./0001-change-management-tool.md) | Change management tool | Proposed | 2026-12-09 |
 | [0002](./0002-dynamic-application-security-testing.md) | Dynamic application security testing | Proposed | 2026-12-09 |
+| [0003](./0003-operating-model-for-production-control.md) | Operating model for production control | Proposed | 2026-12-10 |
