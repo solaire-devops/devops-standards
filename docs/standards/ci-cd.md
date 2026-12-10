@@ -88,6 +88,7 @@ A **gate** stops the pipeline when it fails: the pull request can't merge, or th
 2. A finding below the blocking level, or a blocking finding that isn't exploitable, is recorded as a decision: a suppression with a reason next to the code, or an entry in the scanner's ignore file with a reason and an expiry date. See [Suppressions](./general.md#suppressions).
 3. The image scan runs on the artifact that will be deployed, after it is built, not on the source.
 4. Gate results from the release are linked from the change request as test evidence. See [change-management.md](./change-management.md#release-package).
+5. What happens to a finding after release, or below the blocking level, is in [vulnerability-management.md](./vulnerability-management.md).
 
 ### Test coverage
 

@@ -35,6 +35,7 @@ Read [general.md](./general.md) first. Every other document adds to it and never
 | [ci-cd.md](./ci-cd.md) | Pipeline structure and GitHub Actions security |
 | [change-management.md](./change-management.md) | Production changes: change types, change requests, approval, deployment, emergency changes, access to production |
 | [cloud-access.md](./cloud-access.md) | AWS roles per user type in UAT and production, pipeline roles, on-request and break-glass access, guardrails |
+| [vulnerability-management.md](./vulnerability-management.md) | Finding sources, triage, severity, remediation deadlines, exceptions, tracking, reporting, SBOM |
 | [containers.md](./containers.md) | Dockerfiles and Compose |
 | [observability.md](./observability.md) | Logs, metrics, alerts, dashboards, health checks |
 | [scripting.md](./scripting.md) | Shell, PowerShell, YAML, and JSON |
