@@ -67,7 +67,7 @@ The DevOps lead and the DevSecOps lead hold the same AWS roles, so either can ac
 | **Pipelines** | No person. Deployment runs in the organization's CI/CD, with roles owned by the DevOps lead | UAT deployment role | Production deployment role |
 | **Emergency** | Used by the DevOps lead or the DevSecOps lead. Credentials held by the IT Director and the Cyber Security Manager | Break-glass identity | Break-glass identity |
 
-The Policy Admin and the IT Director hold no role in UAT or production accounts. They work through the change management tool, access requests, and reports, not the AWS console. Vendor project and account managers get no AWS access. A job title not listed here gets no access until this table is changed.
+The GRC Manager and the IT Director hold no role in UAT or production accounts. They work through the change management tool, access requests, and reports, not the AWS console. Vendor project and account managers get no AWS access. A job title not listed here gets no access until this table is changed.
 
 A junior DevOps engineer moves to the DevOps user type when the DevOps lead and the DevSecOps lead agree, after at least three production deployments made under supervision and one successful rollback. Record the decision with the access request.
 
