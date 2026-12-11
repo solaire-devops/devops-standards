@@ -32,7 +32,7 @@ Every document lives in Git, so changes are proposed through pull requests, revi
 │   ├── standards/             Coding and engineering standards
 │   ├── governance/            How standards are owned, changed, and enforced
 │   ├── decisions/             Decision records explaining why we chose what we chose
-│   └── templates/             Templates for standards, decisions, pull requests, new repositories
+│   └── templates/             Templates for standards, decisions, exceptions, pull requests, new repositories
 └── .gitignore
 ```
 

@@ -25,3 +25,14 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Draft vulnerability management standard: finding sources, triage, severity, remediation deadlines, exceptions, tracking, reporting, and SBOM. Added a process diagram.
 - Decision record 0001, change management tool (Proposed): Jira Service Management Standard with a pipeline gate now, and a quote for Premium.
 - Decision record 0003, operating model for production control (Proposed): who controls and accesses what, with the vendor or an internal team as the Development team, and a phased transition from today. For discussion.
+- Exception record template: what is excepted, why, risk, compensating controls, expiry, and the review at expiry. Statuses are `Proposed`, `Accepted`, `Rejected`, `Expired`, and `Superseded by NNNN`.
+- Decision index: exception records are kept here, with an expiry date. `Expired` applies to exceptions only; a refused request is `Rejected`, as for any decision.
+
+### Changed
+
+- Governance: named who grants an exception to a rule or a standard, what it records, and when it expires, so the exception route every standard points to now resolves.
+- Governance: described how compliance is checked, in an automated, a quarterly sampling, and an annual review layer, with an owner and a record for each.
+- Governance: listed the roles the standards name, so each document uses one name for each role. The IT Director, not "team lead", approves a new or retired standard.
+- Governance: marked the three contact entries as the last gap before security reporting works, and added an interim route until the mailboxes are published.
+- Governance: a finding exception is granted and expires under the vulnerability management standard, and its record stays in the work tracker.
+- Vulnerability management: a renewal needs a fresh approval and evidence it is still needed. An exception is renewed once, and a second renewal needs the IT Director.
