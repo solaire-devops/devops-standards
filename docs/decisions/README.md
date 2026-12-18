@@ -11,3 +11,4 @@ An [exception](../governance/README.md#exceptions) is recorded here too, from th
 | [0001](./0001-change-management-tool.md) | Change management tool | Proposed | 2026-12-09 |
 | [0002](./0002-dynamic-application-security-testing.md) | Dynamic application security testing | Proposed | 2026-12-09 |
 | [0003](./0003-operating-model-for-production-control.md) | Operating model for production control | Proposed | 2026-12-10 |
+| [0004](./0004-release-candidate-flow-and-production-gate-integrity.md) | Release candidate flow and production gate integrity | Proposed | 2026-12-18 |

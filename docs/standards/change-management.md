@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/change-management.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every change to a production environment, by anyone: internal teams, vendors, and contractors |
-| **Last reviewed** | 2026-12-09 |
+| **Last reviewed** | 2026-12-18 |
 | **Related** | [cloud-access.md](./cloud-access.md), [version-control.md](./version-control.md), [ci-cd.md](./ci-cd.md), [infrastructure-as-code.md](./infrastructure-as-code.md), [security.md](./security.md), [observability.md](./observability.md) |
 
 ## Purpose
@@ -49,12 +49,28 @@ Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rul
 
 | Type | When | Approval |
 | --- | --- | --- |
-| **Standard** | A low-risk, repeatable change on the approved list of standard changes, for example scaling a service within its approved limits | Pre-approved. Still recorded in the change management tool |
-| **Normal** | Every change that isn't standard or emergency, including every application release | A change request, approved before the change |
+| **Standard** | A low-risk, repeatable change on the approved list of standard changes, for example scaling a service within its approved limits, or a [routine release](#routine-releases) | Pre-approved. Still recorded in the change management tool |
+| **Normal** | Every change that isn't standard, urgent business, or emergency, including a release that doesn't meet the [routine release](#routine-releases) criteria | A change request, approved before the change |
+| **Urgent business** | A change the business needs sooner than the notice period for a normal change allows, that isn't restoring service or closing an exploited vulnerability | One approver, the DevOps lead or the DevSecOps lead (whichever isn't making the change), before the change. A short request raised before the work starts, and the full record completed within one business day |
 | **Emergency** | A change needed to restore service or close an actively exploited vulnerability, that can't wait for normal approval | Approved before the change by the emergency approver. A change request raised afterwards |
 
 1. The list of standard changes **MUST** be kept in the change management tool, and each entry approved once by the change approver. A change type is added to the list only after it has gone through as a normal change several times without problems.
 2. A change that doesn't clearly fit a type is a normal change.
+3. An urgent business change **MUST** be raised by the product owner as a ticket, not by a message to the developers. The short request states what changes, why it can't wait, and the rollback. It still goes through the pipeline, with the same gates. It is reported monthly with the unmatched deployments, so a team that raises most of its changes as urgent is visible **[target]**.
+4. The business can only be asked to follow a process that doesn't cost it time. These two routes exist so that the compliant way is also the fast way. See [0003. Operating model for production control](../decisions/0003-operating-model-for-production-control.md#a-fast-route-for-urgent-business-changes).
+
+#### Routine releases
+
+Most releases are small and have passed every gate. Approving each one by three people, two days ahead, slows the team and invites bypass. A release **MAY** be recorded as a standard change when all of these hold:
+
+1. The artifact is the release candidate that UAT accepted, deployed by digest. See [ci-cd.md](./ci-cd.md#release-candidates).
+2. Every pipeline gate passed, and the pipeline attaches the results to the change record, so the evidence doesn't depend on someone copying it.
+3. The release has no database migration that can't be rolled back by redeploying the previous version.
+4. The release adds no new external surface, no new identity or authorization flow, no new place where personal data is stored, no new infrastructure permission, and no change to a [guardrail](./cloud-access.md#guardrails).
+5. The product owner's UAT acceptance is recorded. This approval is not waived.
+6. The deployment is inside a window the change approver has approved in advance for routine releases.
+
+A release that fails any item is a normal change. The change approver approves the criteria once, and the DevOps lead reviews the list of routine releases each quarter **[target]**.
 
 ### Change request
 
@@ -87,6 +103,8 @@ Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rul
 ### Implementation
 
 1. Production deployments **MUST** go through the pipeline, using a protected environment with required reviewers, self-review prevented, and a deployment branch rule. See [ci-cd.md](./ci-cd.md#environments-and-promotion).
+   - The pipeline **MUST** take the change request ID and refuse to deploy unless the change management tool shows the request approved, the run inside its window, and the version and digest matching the request. See [ci-cd.md](./ci-cd.md#production-gate) **[target]**. Until the tool can be called by the pipeline, a DevOps reviewer checks the request by hand when approving the environment.
+   - The people who build a change **MUST NOT** be able to alter the gate alone. See [ci-cd.md](./ci-cd.md#gate-integrity).
 2. Production deployment rights belong to the team accountable for operating production: the internal DevOps team, as defined in [cloud-access.md](./cloud-access.md#roles-by-user-type-and-environment). Development teams and third parties deliver a release package, and support the deployment.
 3. The change is made within the approved window, as described in the change request. A change that needs to differ from what was approved goes back for approval.
 4. After deployment, the deployer **MUST** check that the system is healthy, using the health checks and dashboards described in [observability.md](./observability.md).
@@ -140,7 +158,8 @@ Approval rules that can be bypassed are advice, not control. This standard pairs
 | Check | How |
 | --- | --- |
 | Changes outside the pipeline | CloudTrail events from human sessions that change production resources raise an alert to the DevOps team **[target]** |
-| Deployments match approved changes | Each month, the DevOps team checks every production deployment against an approved change request |
+| Deployments match approved changes | The pipeline refuses a run without an approved change request **[target]**. Each month, the DevOps team also checks every production deployment against an approved change request, and counts the deployments that match none |
+| Routine releases | The DevOps lead reviews each quarter that the releases recorded as standard changes met the criteria **[target]** |
 | Pipeline gates | Production environments require reviewers and restrict deployment branches **[automated]** |
 | Access | Quarterly review of production access, recorded in the work tracker |
 | Release packages | Checked by the DevOps team before approving the change request **[review]** |
@@ -158,3 +177,4 @@ Exceptions follow the process in [Governance](../governance/README.md#exceptions
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-09 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-18 | Benjie Velarde | Proposed in decision 0004: a routine release that passes every gate can be recorded as a standard change. Added the urgent business change type from decision 0003. The pipeline checks the change request before deploying, and builders can't alter the gate alone |

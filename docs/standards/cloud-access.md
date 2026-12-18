@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/cloud-access.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | AWS accounts that host UAT and production environments, and everyone who signs in to them: internal teams, vendors, contractors, and pipelines |
-| **Last reviewed** | 2026-12-09 |
+| **Last reviewed** | 2026-12-18 |
 | **Related** | [change-management.md](./change-management.md), [security.md](./security.md), [ci-cd.md](./ci-cd.md#security), [infrastructure-as-code.md](./infrastructure-as-code.md), [observability.md](./observability.md) |
 
 ## Purpose
@@ -49,7 +49,8 @@ Keywords and tags follow [how to read the rules](./README.md#how-to-read-the-rul
 | --- | --- | --- |
 | Production deployments, pipelines, and technical approval of changes | DevOps lead | DevSecOps lead |
 | Access requests, permission sets, and on-request approvals | DevOps lead | DevSecOps lead |
-| Guardrails, security findings, access reviews, and reviews of break-glass use | DevSecOps lead | DevOps lead |
+| Guardrails, security findings, and reviews of break-glass use | DevSecOps lead | DevOps lead |
+| Quarterly review of the DevOps roles (the DevOps lead's and the DevSecOps lead's own assignments), and of break-glass use by either lead | Cyber Security Manager | IT Director |
 | Fallback approver when neither the DevOps lead nor the DevSecOps lead is available | IT Director | |
 
 The DevOps lead and the DevSecOps lead hold the same AWS roles, so either can act when the other is away. The junior DevOps engineer supports both leads. They **MUST NOT** approve their own requests: each approves the other's, and the IT Director approves when the other is unavailable.
@@ -95,6 +96,7 @@ Notes:
 - `ViewOnlyAccess` lists resources and their configuration without reading their contents. `ReadOnlyAccess` can read data, for example S3 objects, so it isn't used for vendors in production, and `DevOpsReadOnly` denies the data that matters.
 - `VendorIncidentSupport` is not the break-glass identity. It is an on-request role for a vendor engineer helping with an incident while IAM Identity Center works normally.
 - The explicit denies stay even where the base policy doesn't grant the action, so they still hold if the permission set is later widened.
+- `iam:PassRole` for `VendorDeveloper` is limited to named application roles, and **each of those roles carries the account's permissions boundary**. `PowerUserAccess` can start a function, task, or instance with a role it was allowed to pass, so a role with more rights than the developer would let them act with those rights. A new application role gets the boundary before it is added to the list **[review]**.
 - Log access assumes logs contain no secrets or personal data, as [observability.md](./observability.md) requires. If an application's logs don't meet that yet, scope vendor log access to the log groups that do.
 
 ### Pipeline roles
@@ -106,12 +108,25 @@ Notes:
 
 1. The production environment in the pipeline **MUST** require approval from a member of the DevOps user type, other than the person who started the run, before the run can assume the production deployment role. See [change-management.md](./change-management.md#implementation).
 2. The trust policy **MUST** check the token's audience (`sts.amazonaws.com`) and name the repository and the environment in its subject claim, for example `repo:<organization>/<repository>:environment:production`. A trust policy that accepts any branch or any repository isn't allowed **[review]**.
+3. The production deployment role **MUST** also be limited to the deployment workflow, by a condition on `job_workflow_ref` (or the equivalent custom claim) that names the workflow file and the protected branch or tag. A subject claim names the repository and environment but not the workflow, so without this condition any workflow in the repository that reaches the environment can assume the role **[review]**.
+4. Where the platform allows, the trust policy names the repository by its immutable ID (the `repository_id` claim) as well as its name, so a deleted and re-created repository with the same name is not trusted.
+5. The role grants what the deployment needs, and no more. It can't change IAM, the OIDC provider, the guardrails, the log archive, or its own trust policy. Those are changed by the Terraform apply role, which has its own gate.
+
+#### Artifacts across accounts
+
+Promotion deploys the same artifact to UAT and production, so production must be able to read what UAT accepted.
+
+1. Production **MAY** pull a named image repository in the UAT account, or both accounts read from a shared artifact registry, by a read-only policy that names the production deployment role. A shared registry in its own account is the target.
+2. Production **MUST NOT** be able to push to, or be trusted by, anything in UAT. UAT **MUST NOT** be able to read production secrets, data, or registries.
+3. The registry's tags are immutable, and the policy that allows a cross-account pull is defined in code and reviewed like any other guardrail. See [ci-cd.md](./ci-cd.md#release-candidates).
 
 ### On-request and emergency access
 
 1. On-request roles **MUST** be granted through a temporary elevated access tool, for example the AWS TEAM solution for IAM Identity Center, or through an assignment with a recorded expiry.
 2. Each request names the approved change request or incident it is for. It **MUST** be approved as described in [Responsibilities](#responsibilities), never by the requester, and expire after at most four hours.
 3. The break-glass identity **MUST** be used only when IAM Identity Center is unavailable. It is an IAM user in each account, and its credentials are protected with a hardware MFA device and split between two holders, the IT Director and the Cyber Security Manager, so no one person can use it alone. Every sign-in raises an alarm. Each use is reviewed afterwards.
+4. After every use, the break-glass credentials and the hardware MFA registration are rotated, and the review records that this was done.
+5. Break-glass sign-in is tested at least once a year, in UAT and in production, with both holders present, and the alarm is shown to reach the DevOps team. A route that has never been tried should not be trusted in an incident.
 
 ### Guardrails
 
@@ -121,13 +136,18 @@ Service control policies on the UAT and production accounts **MUST**:
 - Deny leaving the AWS Organization.
 - Deny actions by the root user.
 - Deny the use of regions the organization doesn't use, except for global services such as IAM, CloudFront, and Route 53.
+- Deny creating IAM users and long-lived access keys, except by the break-glass procedure. This enforces [Prerequisites](#prerequisites) item 2.
+- Deny turning off account-wide S3 Block Public Access, and deleting or disabling the log archive and its encryption key.
+- Deny scheduling the deletion of KMS keys that protect data or logs.
+- Deny changes to the OIDC identity provider, the pipeline roles, and the permissions boundary by any principal except the Terraform apply role.
+- Require IMDSv2 on new compute instances.
 
 On production accounts they **SHOULD** also deny write actions to every principal except the production deployment role, `DevOpsOperator`, `DevOpsAdmin`, `VendorIncidentSupport`, and the break-glass identity **[target]**.
 
 ### Granting, reviewing, and removing access
 
 1. Access is requested through the work tracker, for a named person, and approved by the DevOps lead. The DevOps lead's own access is approved by the DevSecOps lead or the IT Director. Vendor access also needs approval from the engagement owner.
-2. The DevSecOps lead reviews access at least quarterly, and records the review.
+2. Access is reviewed at least quarterly, and the review is recorded. **A reviewer doesn't review their own access.** The DevSecOps lead reviews the assignments of vendors, junior DevOps, and security audit roles. The Cyber Security Manager, who holds no privileged role in these accounts, reviews the DevOps lead's and the DevSecOps lead's assignments, and their use of on-request and break-glass access. The review also covers who administers the pipeline repositories and their environments. See [ci-cd.md](./ci-cd.md#gate-integrity).
 3. Access is removed within one business day when a person leaves the team or the engagement, and the secrets they could read are rotated where the role allowed it.
 
 ## Rationale
@@ -138,7 +158,8 @@ Approval rules hold only if production can't be changed around them. Giving vend
 
 | Check | How |
 | --- | --- |
-| Role assignments match this standard | Quarterly access review of IAM Identity Center assignments |
+| Role assignments match this standard | Quarterly access review of IAM Identity Center assignments, by a reviewer who doesn't hold the roles reviewed |
+| Break-glass works | Yearly test with both holders, recorded |
 | No IAM users or access keys for people | IAM credential report, checked monthly **[target]** |
 | No roles trusting outside accounts | IAM Access Analyzer external access findings **[automated]** |
 | Use of on-request and break-glass access | Alerts on each sign-in, reviewed afterwards |
@@ -159,3 +180,4 @@ Exceptions follow the process in [Governance](../governance/README.md#exceptions
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-09 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-18 | Benjie Velarde | Proposed in decision 0004: the production role is limited to the deployment workflow and the immutable repository ID, and can't change IAM or its own trust. Added how production reads the UAT artifact across accounts. More service control policies (IAM users and keys, public access block, log archive, KMS deletion, pipeline roles, IMDSv2). Permissions boundary on roles passed to vendor developers. Yearly break-glass test and rotation after use. The Cyber Security Manager reviews the DevOps leads' access, so nobody reviews their own |

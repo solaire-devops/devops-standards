@@ -7,11 +7,11 @@ They exist so that code written by different people looks the same, is easy to r
 | | |
 | --- | --- |
 | **Status** | Draft, for team review |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/README.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every repository the team owns |
-| **Last reviewed** | 2026-12-04 |
+| **Last reviewed** | 2026-12-18 |
 
 > These standards were generalised from the engineering standards of two internal projects. Where those projects disagreed, this repository proposes a default and lists it under [Open decisions](#open-decisions) for the team to confirm.
 
@@ -111,6 +111,22 @@ These values came from two source projects that differed, or from choices the so
 | Styling approach for web apps | Design tokens with plain CSS | One project deferred a utility CSS framework |
 | Python version floor | Set per repository and recorded in tool config | One source pinned 3.10 |
 | Change management tool and change approver | Jira Service Management, proposed in [decision 0001](../decisions/0001-change-management-tool.md). Change approver to be named. See [change-management.md](./change-management.md#approval) | Neither source covered change management |
+| Release candidate flow | A release candidate tag triggers UAT, and `main` only receives an accepted candidate, proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md). See [ci-cd.md](./ci-cd.md#release-candidates) and [version-control.md](./version-control.md#releases) | The sources merged to `main` before UAT |
+| Routine releases as standard changes | Proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md). Criteria in [change-management.md](./change-management.md#routine-releases) | Neither source covered change management |
+
+## Planned standards
+
+The review that led to decision 0004 found subjects the standards don't cover yet. Each needs its own document, an owner, and a decision record where it changes how teams work. They are listed so the gap is visible, not because the content is agreed.
+
+| Subject | Why it is needed |
+| --- | --- |
+| Incident response | [security.md](./security.md#reporting-a-problem) says where to report a problem, but not how an incident is run, who leads it, or how it is reviewed afterwards |
+| Backup and recovery | [ci-cd.md](./ci-cd.md#after-the-deployment) asks for a snapshot before a migration. Recovery point and recovery time objectives, restore tests, and retention aren't defined |
+| Logging and audit retention | Audit and deployment logs should be kept in an account the Development team can't alter ([0003](../decisions/0003-operating-model-for-production-control.md)). Retention periods, tamper evidence, and who reads them aren't defined |
+| Secrets rotation | [security.md](./security.md#secrets) rotates a leaked secret, but sets no schedule for the others, and doesn't cover key management |
+| Repository and organization settings | [ci-cd.md](./ci-cd.md#gate-integrity) lists rules for branch protection and environments. A full baseline for the source control organization is missing |
+| Test and UAT data | [security.md](./security.md#personal-data) forbids copying production data into test. UAT needs realistic data, so the masking and synthetic data rules need a standard |
+| Rule identifiers and framework mapping | Rules have no stable IDs, so an exception or a suppression can only cite a heading. The rules aren't mapped to the frameworks the organization is audited against |
 
 ## Sources
 
@@ -121,3 +137,4 @@ The rules follow widely used references: [PEP 8](https://peps.python.org/pep-000
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-18 | Benjie Velarde | Added the release candidate flow and routine releases to the open decisions, and listed the standards still to be written |
