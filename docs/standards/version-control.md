@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.2 |
+| **Version** | 0.3 |
 | **Source** | `docs/standards/version-control.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every change to every repository, by people and by AI assistants |
-| **Last reviewed** | 2026-12-10 |
+| **Last reviewed** | 2026-12-18 |
 | **Related** | [general.md](./general.md), [ci-cd.md](./ci-cd.md), [pull request template](../templates/pull-request-template.md) |
 
 ## Purpose
@@ -20,6 +20,8 @@ A consistent way to branch, commit, review, and release, so history is readable,
 - **Application code repositories MUST have both `main` and `develop`.** Both are long-lived and protected, and neither is deleted.
 - **Documentation-only repositories**, such as this standards repository, **MAY** omit `develop`. Their only long-lived branch is `main`, which is protected.
 - Changes arrive through pull requests with passing CI, never by direct push. Branch protection on every long-lived branch enforces this: required CI, required review, no force-push, no deletion **[automated]**.
+- Branch protection also applies to administrators, dismisses approvals when new commits are pushed, and requires a code owner's approval for pipeline and infrastructure files. See [ci-cd.md](./ci-cd.md#gate-integrity) **[automated]**. The same rules protect `release/` branches, which a ruleset covers because a branch pattern can't be protected one by one.
+- Commits on protected branches **SHOULD** be signed and shown as verified, so a change can be tied to the person who made it **[target]**.
 - **Branch from `develop`**, or from `main` in a repository without `develop`. A production hotfix branches from `main` and merges into `main`. Then `main` is merged back into `develop`, so `develop` always contains everything on `main`.
 - Keep branches short-lived (days, not weeks) and update them often from the branch they started from. One branch, one purpose.
 - Which branch may change which environment is defined in one place, in the repository's pipeline configuration. Don't restate it in documents. See [ci-cd.md](./ci-cd.md#environments-and-promotion).
@@ -207,8 +209,9 @@ AI assistants follow the same rules as people. A commit created with AI assistan
 | --- | --- | --- | --- |
 | Feature, fix, refactor, chore, docs | A working branch | `develop`, or `main` in a repository without `develop` | **Squash** |
 | Hotfix | `hotfix/` branch | `main` | **Squash** |
-| Release | `develop` | `main` | **Merge commit** |
-| Back-merge after a hotfix | `main` | `develop` | **Merge commit** |
+| Fix found in UAT | A working branch | The `release/` branch | **Squash** |
+| Release, after UAT acceptance | The `release/` branch | `main` | **Merge commit** |
+| Back-merge after a release, and after a hotfix | `main` | `develop` | **Merge commit** |
 
 Squashing gives each piece of work one commit on the trunk, with the pull request title as its message. Release pull requests and back-merges use a merge commit instead, because squashing them would give `main` commits that `develop` doesn't have. The two branches would then drift apart, and every later release and back-merge would conflict.
 
@@ -261,8 +264,17 @@ A work item is done only when all of these hold:
 
 ## Releases
 
-- `main` is released from `develop` by a pull request, merged with a merge commit, that lists the included work and any manual steps (migrations, configuration, secrets). In a repository without `develop`, a release is a tag on `main`.
-- Releases are tagged `vMAJOR.MINOR.PATCH` ([SemVer](https://semver.org/)) **[target]**.
+Proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md). The pipeline side is in [ci-cd.md](./ci-cd.md#release-candidates).
+
+1. **Cut a release branch.** `release/<version>` is created from `develop` and names the work it contains. Only fixes for what UAT finds are added to it, through pull requests squashed into the branch.
+2. **Tag a release candidate.** `vMAJOR.MINOR.PATCH-rc.N` on the release branch builds the artifact once and deploys it to UAT. A fix found in UAT gets the next candidate number.
+3. **Accept in UAT.** The product owner accepts a candidate. See [change-management.md](./change-management.md#release-package).
+4. **Merge to `main`.** A pull request from the release branch to `main`, merged with a merge commit, lists the included work and any manual steps (migrations, configuration, secrets). A release pull request is opened only for an accepted candidate.
+5. **Tag the release.** The final tag `vMAJOR.MINOR.PATCH` is placed on the accepted candidate's commit, not on the merge commit, so the tag and the artifact UAT accepted refer to the same code. The production run deploys that artifact by digest.
+6. **Back-merge.** `main` is merged into `develop` with a merge commit, so fixes made on the release branch reach `develop`.
+
+- In a repository without `develop`, a release candidate is a tag on `main` and the final tag is on the same commit. A hotfix follows the same path from `main`, with a UAT run proportionate to its risk, unless it is an emergency change under [change-management.md](./change-management.md#emergency-changes).
+- Releases are tagged `vMAJOR.MINOR.PATCH` ([SemVer](https://semver.org/)) **[target]**. Release candidates are tagged `vMAJOR.MINOR.PATCH-rc.N`, and neither kind of tag is moved or deleted once pushed **[automated]**.
 - Migrations run before the new application version starts. The previous application version MUST keep working with the new schema. See [data-and-api.md](./data-and-api.md#migrations).
 - Container images are versioned and immutable per release, so rollback is a redeploy.
 
@@ -272,3 +284,4 @@ A work item is done only when all of these hold:
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-10 | Benjie Velarde | Application code repositories must keep protected `main` and `develop` branches. Documentation-only repositories may omit `develop`. Added when to rebase and when to merge to update a branch, with examples. Release pull requests and back-merges use a merge commit. Added a branching model diagram |
+| 0.3 | 2026-12-18 | Benjie Velarde | Proposed in decision 0004: releases go through a `release/` branch and release candidate tags, UAT accepts a candidate before it is merged to `main`, and the final tag is placed on the accepted commit. Branch protection applies to administrators and requires code owners for pipeline files. Signed commits are a target. Tags are never moved |

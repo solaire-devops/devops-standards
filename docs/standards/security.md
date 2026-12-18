@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.1 |
+| **Version** | 0.2 |
 | **Source** | `docs/standards/security.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | All code and operations |
-| **Last reviewed** | 2026-12-04 |
+| **Last reviewed** | 2026-12-18 |
 | **Related** | [general.md](./general.md), [data-and-api.md](./data-and-api.md), [ci-cd.md](./ci-cd.md), [infrastructure-as-code.md](./infrastructure-as-code.md) |
 
 ## Purpose
@@ -104,7 +104,7 @@ Set these at the application or the edge, and test them **[target]**. Some may b
 
 - Add dependencies deliberately. See [general.md](./general.md#dependencies).
 - Commit the lockfile and install from it in CI.
-- Run a dependency audit (for example `npm audit`, `pip-audit`) and enable an update bot **[automated]**. Treat high and critical advisories in reachable code as blockers, and record decisions for the rest.
+- Run a dependency audit (for example `npm audit`, `pip-audit`) and enable an update bot **[automated]**. Treat high and critical advisories as blockers. A person decides that one isn't reachable, in triage, and records the reason and an expiry date. See [vulnerability-management.md](./vulnerability-management.md#triage).
 - Findings in deployed code are triaged, fixed by severity deadlines, and excepted through [vulnerability-management.md](./vulnerability-management.md).
 - Pin third-party CI actions to a commit SHA, and keep CI permissions minimal. See [ci-cd.md](./ci-cd.md#security).
 - Container images use a pinned base, run as a non-root user, and are scanned in the registry. See [containers.md](./containers.md).
@@ -138,3 +138,4 @@ Don't open a public issue or describe the details in a pull request, chat channe
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
+| 0.2 | 2026-12-18 | Benjie Velarde | High and critical advisories block regardless of reachability. A person decides a finding is unreachable in triage, with a reason and an expiry date |

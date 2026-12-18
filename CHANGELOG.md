@@ -27,6 +27,12 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Decision record 0003, operating model for production control (Proposed): who controls and accesses what, with the vendor or an internal team as the Development team, and a phased transition from today. For discussion.
 - Exception record template: what is excepted, why, risk, compensating controls, expiry, and the review at expiry. Statuses are `Proposed`, `Accepted`, `Rejected`, `Expired`, and `Superseded by NNNN`.
 - Decision index: exception records are kept here, with an expiry date. `Expired` applies to exceptions only; a refused request is `Rejected`, as for any decision.
+- Decision record 0004, release candidate flow and production gate integrity (Proposed): a release candidate tag triggers UAT, `main` only receives an accepted candidate, the production run checks the change request, and the people who build a change can't alter the gate alone.
+- CI/CD standard: release candidates, the production gate, post-deployment checks and rollback, and gate integrity (code owners, no bypass, environment secrets, allowed actions).
+- Change management standard: urgent business change type, and routine releases that pass every gate as a pre-approved standard change.
+- Cloud access standard: how production reads the UAT artifact across accounts, and more service control policies.
+- Governance: transition plans, for standards that can't be met because authority sits elsewhere.
+- Standards index: a list of planned standards (incident response, backup and recovery, logging and audit retention, secrets rotation, repository settings, test and UAT data, rule identifiers).
 
 ### Changed
 
@@ -36,3 +42,8 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Governance: marked the three contact entries as the last gap before security reporting works, and added an interim route until the mailboxes are published.
 - Governance: a finding exception is granted and expires under the vulnerability management standard, and its record stays in the work tracker.
 - Vulnerability management: a renewal needs a fresh approval and evidence it is still needed. An exception is renewed once, and a second renewal needs the IT Director.
+- Version control standard: releases go through a `release/` branch and release candidate tags, with the final tag on the accepted commit. Branch protection applies to administrators and requires code owners for pipeline files. Tags are never moved.
+- CI/CD standard: the required check must fail on a skipped job, and gates block on severity, with reachability decided in triage.
+- Cloud access standard: the production role is limited to the deployment workflow and the immutable repository ID. The Cyber Security Manager reviews the DevOps leads' access. Break-glass is tested yearly and rotated after use.
+- Vulnerability management: remediation deadlines run from the day a finding is first raised, not from triage. Base images are rebuilt at least monthly.
+- Security standard: high and critical advisories block regardless of reachability.

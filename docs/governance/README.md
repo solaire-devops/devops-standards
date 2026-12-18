@@ -2,7 +2,7 @@
 
 How the OLG DevOps standards are owned, changed, and enforced.
 
-> Status: Draft, version 0.2. Source: `docs/governance/README.md`. The team should confirm the roles, thresholds, and cadences below, which are proposed defaults.
+> Status: Draft, version 0.3. Source: `docs/governance/README.md`. The team should confirm the roles, thresholds, and cadences below, which are proposed defaults.
 
 ## Roles
 
@@ -90,6 +90,18 @@ The grantor MUST NOT be the requester. The record states what is excepted, why, 
 
 An exception for a vulnerability finding is granted and expires under the rules in vulnerability-management.md, not the table above: the DevSecOps lead or the Cyber Security Manager approves it by severity, and it expires in 90 or 30 days. The renewal limit in [Renewing and expiring](#renewing-and-expiring) applies too, with the renewal recorded in the tracker instead of as a new decision record. Its record lives in the work tracker with the other findings, because it is triaged, closed, and reported there. See [vulnerability-management.md](../standards/vulnerability-management.md#exceptions).
 
+### Transition plans
+
+An exception is the wrong tool for a standard that can't be met because the authority to meet it sits somewhere else, for example an AWS account or a pipeline that a vendor controls. The limits above (3 or 6 months, renewed once) are shorter than a change of ownership that needs procurement and legal work, so a chain of exceptions would lapse before the work finishes, or be renewed without end.
+
+A **transition plan** covers that case. It is a decision record that names the standards affected, the system, and an end date, with dated milestones and an owner for each. [0003. Operating model for production control](../decisions/0003-operating-model-for-production-control.md) is where the first one will be drawn.
+
+1. The IT Director approves it, and the Cyber Security Manager approves the parts that affect security, privacy, or production access. The requester and the owners don't approve it.
+2. Each gap that the plan covers still gets an exception record with compensating controls, so the risk is visible. The exception's expiry follows the plan's next milestone, and a renewal is allowed while the plan is on track, without counting against the limit above.
+3. A plan is reviewed every quarter against its milestones. A missed milestone is reported to the IT Director, and the plan is either re-approved with a new date and a reason, or the exceptions it covers lapse under the normal rules.
+4. A plan has one end date, at most 12 months away. A plan that needs a second year is a finding for the IT Director, not a renewal.
+5. When the last milestone is met, the plan and the exceptions it covered are set to `Expired` or `Superseded`, and the standards apply in full.
+
 ## Compliance
 
 A standard is real only if something checks it. Each standard's **Compliance** table says how its own rules are held; this section sets the cadence, the owner, and the record for all of them.
@@ -123,3 +135,4 @@ Releases follow Semantic Versioning, described in the [README](../../README.md#v
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-10 | Benjie Velarde | Defined who grants an exception, what it records, and when it expires. Described how compliance is checked, with a cadence and an owner for each layer. Listed the roles the standards name, and made the IT Director the approver for a new or retired standard. Marked the contact entries as the gap that blocks security reporting, with an interim route until they are filled in |
+| 0.3 | 2026-12-18 | Benjie Velarde | Added transition plans: when a standard can't be met because authority sits elsewhere, the IT Director approves a plan with dated milestones and one end date, instead of a chain of exceptions that would lapse first |
