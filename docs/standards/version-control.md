@@ -3,25 +3,44 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.3 |
+| **Version** | 0.4 |
 | **Source** | `docs/standards/version-control.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every change to every repository, by people and by AI assistants |
-| **Last reviewed** | 2026-12-18 |
-| **Related** | [general.md](./general.md), [ci-cd.md](./ci-cd.md), [pull request template](../templates/pull-request-template.md) |
+| **Last reviewed** | 2026-12-23 |
+| **Related** | [general.md](./general.md), [ci-cd.md](./ci-cd.md), [cloud-access.md](./cloud-access.md), [pull request template](../templates/pull-request-template.md), [OLG procedure alignment](../governance/olg-procedure-alignment.md) |
 
 ## Purpose
 
 A consistent way to branch, commit, review, and release, so history is readable, reviews are fast, and every change is traceable.
+
+This standard implements OLG-IT-PRC-023. Most of its requirements are settings that are either on or off, and a repository's configuration page shows which. That makes them easy to evidence and easy to fail. Where this standard and the procedure differ, the procedure wins.
+
+## Repositories
+
+### Register and classification
+
+1. Every repository that holds OLG code, configuration, infrastructure definitions, or pipeline definitions **MUST** be in the Repository Register before it holds any code. An entry records the repository, its Repository Owner, the system it serves, its classification, its protected branches, the Code Owner paths, and whether it feeds a production deployment.
+2. The Repository Owner is a named person who is accountable for the content, classification, and access list. A repository with no owner is assigned one, or archived, within 30 days of being found.
+3. The classification follows the OLG asset criticality of the system the repository serves:
+
+   | Class | Applies to | Protection |
+   | --- | --- | --- |
+   | Critical | The gaming platform, player wallet, payment and cashier, authentication, KYC, and game-outcome logic | The full baseline, two approvals, mandatory Code Owner review, and signed commits |
+   | High | Back-office systems, internal applications that handle player data, and infrastructure as code for production | The full baseline, one approval |
+   | Standard | Internal tooling, reporting, and automation with no production write path | The full baseline, one approval |
+   | Sandbox | Experiments with no route to production and no OLG data | A register entry and an owner. Protection is optional |
+
+4. GRC reviews the register each quarter, with the access recertification.
 
 ## Branching model
 
 - **`main`** is the release branch. **`develop`** is the integration branch.
 - **Application code repositories MUST have both `main` and `develop`.** Both are long-lived and protected, and neither is deleted.
 - **Documentation-only repositories**, such as this standards repository, **MAY** omit `develop`. Their only long-lived branch is `main`, which is protected.
-- Changes arrive through pull requests with passing CI, never by direct push. Branch protection on every long-lived branch enforces this: required CI, required review, no force-push, no deletion **[automated]**.
+- Changes arrive through pull requests with passing CI, never by direct push. Branch protection on every long-lived branch enforces this, with the settings in [Branch protection baseline](#branch-protection-baseline) **[automated]**.
 - Branch protection also applies to administrators, dismisses approvals when new commits are pushed, and requires a code owner's approval for pipeline and infrastructure files. See [ci-cd.md](./ci-cd.md#gate-integrity) **[automated]**. The same rules protect `release/` branches, which a ruleset covers because a branch pattern can't be protected one by one.
-- Commits on protected branches **SHOULD** be signed and shown as verified, so a change can be tied to the person who made it **[target]**.
+- Commits on protected branches are signed and shown as verified, so a change can be tied to the person who made it. This **MUST** be on for Critical repositories, and is a **[target]** elsewhere. Until then, the platform audit log evidences authorship.
 - **Branch from `develop`**, or from `main` in a repository without `develop`. A production hotfix branches from `main` and merges into `main`. Then `main` is merged back into `develop`, so `develop` always contains everything on `main`.
 - Keep branches short-lived (days, not weeks) and update them often from the branch they started from. One branch, one purpose.
 - Which branch may change which environment is defined in one place, in the repository's pipeline configuration. Don't restate it in documents. See [ci-cd.md](./ci-cd.md#environments-and-promotion).
@@ -29,6 +48,31 @@ A consistent way to branch, commit, review, and release, so history is readable,
 ![Branching model: two feature branches from develop, one rebased after the other merges, a release merged into main, and a hotfix merged into main and back into develop](./diagrams/branching-model.png)
 
 The diagram summarizes the rules in this section, [Updating your branch](#updating-your-branch), and [Merge methods](#merge-methods). Where they differ, the text wins. Source: [branching-model.svg](./diagrams/branching-model.svg).
+
+### Branch protection baseline
+
+Apply these settings to every protected branch **[automated]**. The aggregating check is the single required check described in [ci-cd.md](./ci-cd.md#pipeline-principles).
+
+| Setting | Required state |
+| --- | --- |
+| Required approvals | At least 1. At least 2 for Critical repositories |
+| Authors approve their own pull request | Prevented |
+| Approvals dismissed on new commits | On |
+| Review from code owners | On for Critical repositories. On for pipeline and infrastructure paths in every repository |
+| Status checks must pass | On, through the single aggregating check |
+| Branch up to date before merging | On |
+| Conversations resolved before merging | On |
+| Signed commits | On for Critical repositories. A target elsewhere |
+| Bypass of these rules | Not allowed, administrators included |
+| Who can push | The deployment service identity only. Merge is the only way in |
+| Force pushes | Off |
+| Branch deletion | Off |
+| Tag protection on release tags | On. A release tag can't be moved or deleted |
+
+1. **A rule that administrators can bypass is advice.** It makes every other setting conditional, and most platforms allow the bypass by default. Turn it off explicitly.
+2. Where a break-glass bypass must exist, it is a **named identity**, not a role or a group. It is documented under the OLG break-glass guide, logged each time it is used, and reviewed quarterly by GRC. It is never left as a silent platform default.
+3. Only two people administer a repository: the DevOps lead and the DevSecOps lead. Repository Owners hold *maintain*. Administrator access is privileged access. Where the DevSecOps lead role is unfilled, the IT Director names the second administrator and records them in the register.
+4. A repository's configuration is sampled each quarter against this baseline.
 
 ### Branch names
 
@@ -235,6 +279,10 @@ Review the change for what a tool can't see. Be kind, specific, and prompt.
 - Comment on the code, not the person. Ask questions and propose alternatives. Mark optional remarks as `nit:`.
 - Check in this order: correctness and edge cases, security and data handling, tests, design and complexity, then naming and style. Style a tool can check isn't discussed in review.
 - Approve when the change is correct, safe, and understandable, even if you'd have written it differently. Block only for the items in the checklist below.
+- Approval says you have read and understood the change, not that it compiled. If you can't assess a change, ask for a code owner or a subject-matter reviewer instead of approving. Declining a review you aren't qualified for is correct.
+- Resolve every comment that needs action before merge. The conversation-resolution setting enforces this.
+- Review turnaround is measured. How many reviews each person does is not, because counting them produces fast approvals and not good ones.
+- Record the review on the pull request using the reviewer's checklist in the [pull request template](../templates/pull-request-template.md). It records the pull request, the linked requirement, scope, secure coding categories, secrets, error handling and logging, tests, data handling, compatibility, dependencies, rollback, whether a code owner reviewed, and the reviewer, who isn't the author.
 
 ### Review checklist
 
@@ -250,6 +298,11 @@ Review the change for what a tool can't see. Be kind, specific, and prompt.
 | Tests | Are the criteria covered, deterministic, and at the right layer? Would the tests fail without the change? |
 | Operations | Are logs useful and safe? Is configuration documented? Is rollback clear? |
 | Docs | Are the README, API documents, and decision records updated? For a change to a standard, are the version and revision history updated? |
+| Scope | Does the change do what the linked requirement says, and nothing else? An oversized pull request is returned to be split |
+| Secrets | No credentials, keys, tokens, or connection strings. Secret scanning is a backstop, not the control |
+| Dependencies | Is each new dependency justified and scanned? |
+
+Review a change to the code that handles wallets, payments, credits, or game outcomes with a code owner, because these are Critical paths.
 
 ## Definition of done
 
@@ -261,6 +314,17 @@ A work item is done only when all of these hold:
 4. Documentation is updated.
 5. Manual follow-ups (migrations, configuration, secrets) are recorded where the team tracks them.
 6. The change is deployed to a non-production environment and checked there, where the work item requires it.
+
+## Repository access
+
+1. Access is requested through the access request process, naming the repository, the role, and the business reason. The repository must be in the register.
+2. Roles are read, write, maintain, and administrator, granted on least privilege.
+3. Use individual named accounts. Shared repository accounts are prohibited.
+4. Automation uses a registered service identity, scoped to the minimum it needs. See [ci-cd.md](./ci-cd.md#pipeline-principles).
+5. Vendor and contractual access is named, sponsored, and time-bound to at most **90 days**, renewable only with a fresh approval. For someone without an employee ID, access expires at the earlier of the end of the engagement and 90 days.
+6. Standard access is recertified every six months. Administrator access is recertified every three months. The quarterly review in [cloud-access.md](./cloud-access.md#granting-reviewing-and-removing-access) covers both.
+7. Access is removed within **24 hours** of someone leaving, and at once for an involuntary or high-risk departure. Removal includes personal access tokens, SSH keys, and any service identity held in the person's name.
+8. A secret that is committed is treated as compromised and rotated, because removing the commit doesn't undo the exposure. See [security.md](./security.md#secrets).
 
 ## Releases
 
@@ -285,3 +349,4 @@ Proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-product
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-10 | Benjie Velarde | Application code repositories must keep protected `main` and `develop` branches. Documentation-only repositories may omit `develop`. Added when to rebase and when to merge to update a branch, with examples. Release pull requests and back-merges use a merge commit. Added a branching model diagram |
 | 0.3 | 2026-12-18 | Benjie Velarde | Proposed in decision 0004: releases go through a `release/` branch and release candidate tags, UAT accepts a candidate before it is merged to `main`, and the final tag is placed on the accepted commit. Branch protection applies to administrators and requires code owners for pipeline files. Signed commits are a target. Tags are never moved |
+| 0.4 | 2026-12-23 | Benjie Velarde | Aligned with OLG-IT-PRC-023 v1.2. The repository register, owners, and the Critical, High, Standard, and Sandbox classes. A branch protection baseline table, with two approvals and signed commits for Critical repositories, up-to-date and conversation-resolved merges, push restricted to the deployment identity, and a named break-glass identity. Two named administrators. Repository access: named accounts, 90-day vendor limit, six-month and three-month recertification, and removal within 24 hours. Review conduct and the reviewer's checklist |

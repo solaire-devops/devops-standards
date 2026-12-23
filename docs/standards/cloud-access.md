@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.2 |
+| **Version** | 0.3 |
 | **Source** | `docs/standards/cloud-access.md` |
 | **Owner** | OLG DevOps team |
-| **Applies to** | AWS accounts that host UAT and production environments, and everyone who signs in to them: internal teams, vendors, contractors, and pipelines |
-| **Last reviewed** | 2026-12-18 |
+| **Applies to** | AWS accounts that host UAT, staging, and production environments, and everyone who signs in to them: internal teams, vendors, contractors, and pipelines |
+| **Last reviewed** | 2026-12-23 |
 | **Related** | [change-management.md](./change-management.md), [security.md](./security.md), [ci-cd.md](./ci-cd.md#security), [infrastructure-as-code.md](./infrastructure-as-code.md), [observability.md](./observability.md) |
 
 ## Purpose
@@ -16,7 +16,7 @@ Defines which roles each type of user holds in UAT and production AWS accounts. 
 
 ## Scope
 
-Covered: UAT and production AWS accounts, the people who sign in to them, and the machine identities that deploy to them.
+Covered: UAT and production AWS accounts, the people who sign in to them, and the machine identities that deploy to them. **Staging**, where a release needs it, is handled like UAT: the human roles in the UAT column apply, and it has its own deployment role with the same trust rules for a `staging` environment. Staging holds masked or synthetic data only, and has no route to production. See [ci-cd.md](./ci-cd.md#environment-separation).
 
 Not covered: development and sandbox accounts, which are set per team or engagement, and application-level user roles, which are covered in [security.md](./security.md#authorization).
 
@@ -147,8 +147,10 @@ On production accounts they **SHOULD** also deny write actions to every principa
 ### Granting, reviewing, and removing access
 
 1. Access is requested through the work tracker, for a named person, and approved by the DevOps lead. The DevOps lead's own access is approved by the DevSecOps lead or the IT Director. Vendor access also needs approval from the engagement owner.
-2. Access is reviewed at least quarterly, and the review is recorded. **A reviewer doesn't review their own access.** The DevSecOps lead reviews the assignments of vendors, junior DevOps, and security audit roles. The Cyber Security Manager, who holds no privileged role in these accounts, reviews the DevOps lead's and the DevSecOps lead's assignments, and their use of on-request and break-glass access. The review also covers who administers the pipeline repositories and their environments. See [ci-cd.md](./ci-cd.md#gate-integrity).
-3. Access is removed within one business day when a person leaves the team or the engagement, and the secrets they could read are rotated where the role allowed it.
+2. Access is reviewed at least quarterly, which meets the OLG recertification cadence: administrator access every three months, other access every six. The review is recorded. **A reviewer doesn't review their own access.** The DevSecOps lead reviews the assignments of vendors, junior DevOps, and security audit roles. The Cyber Security Manager, who holds no privileged role in these accounts, reviews the DevOps lead's and the DevSecOps lead's assignments, and their use of on-request and break-glass access. The review also covers who administers the pipeline repositories and their environments. See [ci-cd.md](./ci-cd.md#gate-integrity).
+3. Access is removed within **24 hours** when a person leaves the team or the engagement, and at once for an involuntary or high-risk departure. The secrets they could read are rotated where the role allowed it. Removal includes any access key, token, or service identity held in the person's name.
+4. Vendor and other third-party access is named, sponsored, and time-bound to at most **90 days**. It is renewed only with a fresh approval. For someone without an employee ID, it expires at the earlier of the end of the engagement and 90 days.
+5. **Service identities** that pipelines use are registered with a named owner, scoped to one environment, and recertified quarterly. See the transitional arrangement in [ci-cd.md](./ci-cd.md#transitional-arrangements): until a privileged access management (PAM) platform exists, this register and the on-request tool above stand in for it, and every use is logged.
 
 ## Rationale
 
@@ -181,3 +183,4 @@ Exceptions follow the process in [Governance](../governance/README.md#exceptions
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-09 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-18 | Benjie Velarde | Proposed in decision 0004: the production role is limited to the deployment workflow and the immutable repository ID, and can't change IAM or its own trust. Added how production reads the UAT artifact across accounts. More service control policies (IAM users and keys, public access block, log archive, KMS deletion, pipeline roles, IMDSv2). Permissions boundary on roles passed to vendor developers. Yearly break-glass test and rotation after use. The Cyber Security Manager reviews the DevOps leads' access, so nobody reviews their own |
+| 0.3 | 2026-12-23 | Benjie Velarde | Aligned with OLG-IT-PRC-023 and PRC-024 v1.2. Staging is handled like UAT. Access is removed within 24 hours of a departure, vendor access is limited to 90 days, administrator access is recertified every three months, and pipeline service identities are registered with an owner until a PAM platform exists |

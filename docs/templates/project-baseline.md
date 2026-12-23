@@ -11,8 +11,10 @@ The files every new repository starts with, so formatting, line endings, and rev
 - [ ] Formatter and linter configuration, committed
 - [ ] `README.md` with setup, test, and run commands
 - [ ] Pull request template (see [pull-request-template.md](./pull-request-template.md))
-- [ ] `CODEOWNERS`
-- [ ] Branch protection: required CI check, required review, no force-push
+- [ ] An entry in the Repository Register, with an owner and a classification (see [version-control.md](../standards/version-control.md#repositories))
+- [ ] `CODEOWNERS`, naming the DevOps team for pipeline and infrastructure paths, and the code owners for Critical paths
+- [ ] Branch protection set to the [baseline](../standards/version-control.md#branch-protection-baseline): one aggregating check, approvals that go stale, no bypass for administrators, no force-push
+- [ ] Tag protection on release tags
 - [ ] CI pipeline that runs the same commands developers run locally
 - [ ] Dependency update bot (Dependabot or Renovate)
 - [ ] Secret scanning in CI

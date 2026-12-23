@@ -3,12 +3,12 @@
 | | |
 | --- | --- |
 | **Status** | Draft |
-| **Version** | 0.2 |
+| **Version** | 0.3 |
 | **Source** | `docs/standards/security.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | All code and operations |
-| **Last reviewed** | 2026-12-18 |
-| **Related** | [general.md](./general.md), [data-and-api.md](./data-and-api.md), [ci-cd.md](./ci-cd.md), [infrastructure-as-code.md](./infrastructure-as-code.md) |
+| **Last reviewed** | 2026-12-23 |
+| **Related** | [general.md](./general.md), [data-and-api.md](./data-and-api.md), [ci-cd.md](./ci-cd.md), [infrastructure-as-code.md](./infrastructure-as-code.md), [test-data.md](./test-data.md) |
 
 ## Purpose
 
@@ -76,7 +76,7 @@ Personal data is anything that identifies or evaluates a person: names, emails, 
 - **Free text** can contain anything. Bound its length, treat it as personal data, and don't copy it into logs or audit values.
 - **Exports** carry only the columns the report needs, are audited, and expire.
 - **Data subject requests** (access, correction, deletion) must be possible. Keep personal data reachable by person id. Prefer deactivation with scheduled anonymization to ad hoc deletes.
-- **Environments.** Production data isn't copied to development or test. Use seeds and synthetic data. Anything derived from real records stays inside the approved environment.
+- **Environments.** Production data isn't copied to development or test. Use seeds and synthetic data. Anything derived from real records stays inside the approved environment. Masked production-derived data is allowed only through an authorized refresh, and non-production environments can't send messages to real players. See [test-data.md](./test-data.md).
 - Files that hold real personal data are git-ignored and never committed, pasted, or uploaded.
 
 ## Files and CSV
@@ -139,3 +139,4 @@ Don't open a public issue or describe the details in a pull request, chat channe
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-18 | Benjie Velarde | High and critical advisories block regardless of reachability. A person decides a finding is unreachable in triage, with a reason and an expiry date |
+| 0.3 | 2026-12-23 | Benjie Velarde | Aligned with OLG-IT-PRC-020 v1.2: masked production data only through an authorized refresh, and no outbound messages to real players from non-production |

@@ -16,3 +16,6 @@ desktop.ini
 
 # Personal working notes and brainstorming. Never committed.
 local/
+
+# Source procedure documents (.docx). Kept locally, not tracked.
+olg-prc/

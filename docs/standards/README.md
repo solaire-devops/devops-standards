@@ -7,11 +7,11 @@ They exist so that code written by different people looks the same, is easy to r
 | | |
 | --- | --- |
 | **Status** | Draft, for team review |
-| **Version** | 0.2 |
+| **Version** | 0.3 |
 | **Source** | `docs/standards/README.md` |
 | **Owner** | OLG DevOps team |
 | **Applies to** | Every repository the team owns |
-| **Last reviewed** | 2026-12-18 |
+| **Last reviewed** | 2026-12-23 |
 
 > These standards were generalised from the engineering standards of two internal projects. Where those projects disagreed, this repository proposes a default and lists it under [Open decisions](#open-decisions) for the team to confirm.
 
@@ -22,18 +22,21 @@ Read [general.md](./general.md) first. Every other document adds to it and never
 | Document | Covers |
 | --- | --- |
 | [general.md](./general.md) | Principles, formatting, naming, complexity limits, structure, comments, errors, logging, dates, dependencies, configuration, suppressions |
-| [version-control.md](./version-control.md) | Branching, commits, pull requests, code review, definition of done, releases |
-| [testing.md](./testing.md) | What to test, where, and how, for every layer |
+| [version-control.md](./version-control.md) | The repository register, branch protection, repository access, branching, commits, pull requests, code review, definition of done, releases |
+| [testing.md](./testing.md) | What to test, where, and how, for every layer, and the evidence and acceptance a change needs before production |
 | [security.md](./security.md) | Secrets, authentication, authorization, input handling, personal data, files, hardening, supply chain |
-| [data-and-api.md](./data-and-api.md) | Database design, migrations, queries, REST API design, API contracts |
+| [data-and-api.md](./data-and-api.md) | Database design, migrations, changes to production databases, queries, REST API design, API contracts |
 | [typescript.md](./typescript.md) | Compiler settings, types, null handling, async, modules, ESLint |
 | [react.md](./react.md) | Components, hooks, state, effects, data fetching, forms, performance |
 | [nestjs.md](./nestjs.md) | Module layout, controllers, services, validation, authorization, errors, jobs |
 | [python.md](./python.md) | Style, typing, structure, errors, FastAPI, SQLAlchemy, Alembic, pytest, scripts |
 | [web-frontend.md](./web-frontend.md) | Plain JavaScript, CSS, HTML, accessibility, performance |
 | [infrastructure-as-code.md](./infrastructure-as-code.md) | Terraform layout, naming, variables, security, delivery |
-| [ci-cd.md](./ci-cd.md) | Pipeline structure and GitHub Actions security |
-| [change-management.md](./change-management.md) | Production changes: change types, change requests, approval, deployment, emergency changes, access to production |
+| [ci-cd.md](./ci-cd.md) | Environments, promotion, the production gate and Deployment Record, pipeline structure, and GitHub Actions security |
+| [change-management.md](./change-management.md) | Production changes: change types, the change chain, change requests, approval, deployment, emergency changes, access to production |
+| [release-management.md](./release-management.md) | Releases: the readiness checklist, known issues, the freeze calendar, release notes, Post-Implementation Review |
+| [requirements-and-design.md](./requirements-and-design.md) | What is agreed before development: requirements, acceptance criteria, design, threat models, decision records, Architecture Review |
+| [test-data.md](./test-data.md) | Synthetic and masked data in non-production, refreshes, retention, and the outbound communication block |
 | [cloud-access.md](./cloud-access.md) | AWS roles per user type in UAT and production, pipeline roles, on-request and break-glass access, guardrails |
 | [vulnerability-management.md](./vulnerability-management.md) | Finding sources, triage, severity, remediation deadlines, exceptions, tracking, reporting, SBOM |
 | [containers.md](./containers.md) | Dockerfiles and Compose |
@@ -62,10 +65,11 @@ Some rules also carry a tag that says how they are held:
 
 When two documents disagree, the more specific one wins:
 
-1. An accepted [decision record](../decisions/README.md). A standard never overrides a decision.
-2. The stack or topic document (`react.md`, `python.md`, and so on).
-3. `general.md`.
-4. Personal or team preference.
+1. The OLG IT policies and procedures. A standard never loosens one. See [OLG procedures](../governance/README.md#olg-procedures) and the [alignment map](../governance/olg-procedure-alignment.md).
+2. An accepted [decision record](../decisions/README.md). A standard never overrides a decision.
+3. The stack or topic document (`react.md`, `python.md`, and so on).
+4. `general.md`.
+5. Personal or team preference.
 
 A rule that needs an architectural decision (a new library, a new layer, a different pattern) goes through a decision record first.
 
@@ -111,7 +115,7 @@ These values came from two source projects that differed, or from choices the so
 | Styling approach for web apps | Design tokens with plain CSS | One project deferred a utility CSS framework |
 | Python version floor | Set per repository and recorded in tool config | One source pinned 3.10 |
 | Change management tool and change approver | Jira Service Management, proposed in [decision 0001](../decisions/0001-change-management-tool.md). Change approver to be named. See [change-management.md](./change-management.md#approval) | Neither source covered change management |
-| Release candidate flow | A release candidate tag triggers UAT, and `main` only receives an accepted candidate, proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md). See [ci-cd.md](./ci-cd.md#release-candidates) and [version-control.md](./version-control.md#releases) | The sources merged to `main` before UAT |
+| Release candidate flow | A release candidate tag triggers UAT, and `main` only receives an accepted candidate, proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md) and now also the promotion path in OLG-IT-PRC-024. See [ci-cd.md](./ci-cd.md#release-candidates) and [version-control.md](./version-control.md#releases) | The sources merged to `main` before UAT |
 | Routine releases as standard changes | Proposed in [decision 0004](../decisions/0004-release-candidate-flow-and-production-gate-integrity.md). Criteria in [change-management.md](./change-management.md#routine-releases) | Neither source covered change management |
 
 ## Planned standards
@@ -124,8 +128,7 @@ The review that led to decision 0004 found subjects the standards don't cover ye
 | Backup and recovery | [ci-cd.md](./ci-cd.md#after-the-deployment) asks for a snapshot before a migration. Recovery point and recovery time objectives, restore tests, and retention aren't defined |
 | Logging and audit retention | Audit and deployment logs should be kept in an account the Development team can't alter ([0003](../decisions/0003-operating-model-for-production-control.md)). Retention periods, tamper evidence, and who reads them aren't defined |
 | Secrets rotation | [security.md](./security.md#secrets) rotates a leaked secret, but sets no schedule for the others, and doesn't cover key management |
-| Repository and organization settings | [ci-cd.md](./ci-cd.md#gate-integrity) lists rules for branch protection and environments. A full baseline for the source control organization is missing |
-| Test and UAT data | [security.md](./security.md#personal-data) forbids copying production data into test. UAT needs realistic data, so the masking and synthetic data rules need a standard |
+| Organization-wide source control settings | [version-control.md](./version-control.md#branch-protection-baseline) sets the branch protection baseline for a repository. Settings at the organization level (default token permissions, allowed actions, outside collaborators) are only partly covered by [ci-cd.md](./ci-cd.md#gate-integrity) |
 | Rule identifiers and framework mapping | Rules have no stable IDs, so an exception or a suppression can only cite a heading. The rules aren't mapped to the frameworks the organization is audited against |
 
 ## Sources
@@ -138,3 +141,4 @@ The rules follow widely used references: [PEP 8](https://peps.python.org/pep-000
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-18 | Benjie Velarde | Added the release candidate flow and routine releases to the open decisions, and listed the standards still to be written |
+| 0.3 | 2026-12-23 | Benjie Velarde | Added release management, requirements and design, and test data. Ranked the OLG procedures above the standards. Removed test and UAT data from the planned standards |

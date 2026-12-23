@@ -28,6 +28,14 @@ Copy this into `.github/pull_request_template.md` in each repository. Delete sec
 - Is it audited, including failures?
 - Does it add a secret, dependency, network path, or permission?
 
+## Acceptance criteria
+
+<!-- Link each acceptance criterion to the automated test that covers it, or record a written deferral. -->
+
+## Database change
+
+<!-- Only for a change that runs against a production database. Link the Database Change Record, and state the class and whether the change is irreversible. -->
+
 ## Manual follow-ups
 
 <!-- Steps a person must do after merge or deploy. -->
@@ -41,6 +49,21 @@ Copy this into `.github/pull_request_template.md` in each repository. Delete sec
 - [ ] Documentation and API documents updated
 - [ ] Version and revision history updated for any standard I changed
 - [ ] I reviewed my own diff
+
+## Reviewer's checklist
+
+<!-- Completed by the reviewer, who isn't the author. An item that can't be confirmed returns the pull request. -->
+- [ ] Does what the linked requirement or defect says, and nothing else
+- [ ] Scope is contained, and small enough to read
+- [ ] Reviewed against the secure coding categories: authorization, input validation, parameterized queries
+- [ ] No secrets, keys, tokens, or connection strings
+- [ ] Errors are handled, security events are logged, and sensitive values aren't
+- [ ] Tests accompany the change and genuinely exercise it
+- [ ] Personal and financial data is handled correctly
+- [ ] No consumer of an interface, contract, or data shape is broken without coordination
+- [ ] New dependencies are justified and scanned
+- [ ] The change can be reverted, or its forward fix is understood
+- [ ] A code owner reviewed it, where this is a Critical repository or a pipeline or infrastructure path
 ```
 
-See [version-control.md](../standards/version-control.md#pull-requests) for the rules behind each section.
+See [version-control.md](../standards/version-control.md#pull-requests) for the rules behind each section, and [Code review](../standards/version-control.md#code-review) for the reviewer's checklist.

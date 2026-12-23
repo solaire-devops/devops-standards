@@ -56,3 +56,16 @@ Option 3 stays open for a later decision.
 1. Which change management API will the pipeline call, and who owns the integration?
 2. What are the exact criteria for a pre-approved standard change, and who approves the first list?
 3. How long is a release candidate allowed to sit in UAT before it must be rebuilt from a fresher base?
+
+## Update, 2026-12-23
+
+OLG-IT-PRC-024 v1.2 adopts the core of this decision into the OLG procedure: the release candidate, the final tag on the accepted commit, deployment by digest, the ancestor-of-`main` check, rebuilding a stale candidate (default 30 days), and a production gate that fails closed with an independent approver. It answers open question 3: the default is 30 days, and the repository may set a different period.
+
+The procedure also adds what this record didn't have:
+
+- **Staging.** Required for a Significant Release, and for a release with a Balance-Affecting or irreversible database change. Other releases may skip it, recorded on the change request.
+- **A Deployment Record** for every production deployment, and a bake time with rollback on a failed health check.
+- **Provenance attestation** as a target state, with digest matching enforced now.
+- **Routine releases as standard changes** aren't provided for in the OLG procedures. They stay a target in the [change management standard](../standards/change-management.md#routine-releases), and a Significant Release is never routine.
+
+Open questions 1 and 2 are still open. The diagrams still need redrawing, with staging added. This record stays Proposed until the team accepts it, even though the procedure now requires most of it.
