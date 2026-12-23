@@ -34,8 +34,23 @@ All notable changes to the OLG DevOps standards are recorded here. The format fo
 - Governance: transition plans, for standards that can't be met because authority sits elsewhere.
 - Standards index: a list of planned standards (incident response, backup and recovery, logging and audit retention, secrets rotation, repository settings, test and UAT data, rule identifiers).
 
+- Release management standard (from OLG-IT-PRC-025): the change chain, the release readiness checklist, known issues, the freeze calendar, release notes, and the Post-Implementation Review.
+- Requirements and design standard (from OLG-IT-PRC-026): what each change type needs, acceptance criteria, the technical design, duplicate-processing design statements, decision records for material decisions, and Architecture Review.
+- Test data standard (from OLG-IT-PRC-020): synthetic data by default, the sourcing order, masking by data type, in-flight masking, 90-day retention including snapshots, refresh authorization, and the outbound communication block.
+- CI/CD standard: the environment estate with staging, environment separation, the Deployment Record, bake time, gate bypass as a security exception, transitional arrangements, and measures (from OLG-IT-PRC-024 v1.2).
+- Version control standard: the repository register and classes, a branch protection baseline, two administrators, repository access limits, and the reviewer's checklist (from OLG-IT-PRC-023 v1.2).
+- Data and API standard: production database changes, with the Database Change Record, risk classes, script review, execution, reconciliation, and emergency changes (from OLG-IT-PRC-021 v1.2).
+- Testing standard: automated coverage of every acceptance criterion, test types by change, OLG-specific coverage, business acceptance, defects and known issues, and deployment verification (from OLG-IT-PRC-022 v1.2).
+- Governance: an alignment map from each OLG procedure to the standards that implement it, with the open items, the OLG role names, and the exception route for a procedure's controls.
+
 ### Changed
 
+- Standards precedence: the OLG IT policies and procedures rank above everything else in the repository.
+- Change management: the CAB authorizes a normal change, a Significant Release is never a routine release, and the urgent business type and routine releases wait until the OLG change management policy provides for them. Emergency changes are documented within 24 hours.
+- CI/CD: the container image scan blocks on any high or critical finding. The full DAST scan is monthly and before a Significant Release, and runs only on synthetic data.
+- Cloud access: access is removed within 24 hours, vendor access lasts at most 90 days, and staging is handled like UAT.
+- Vulnerability management: a security finding is never a known issue, and an SBOM is required for every release.
+- Planned standards: test and UAT data is no longer planned, because it is written.
 - Governance: named who grants an exception to a rule or a standard, what it records, and when it expires, so the exception route every standard points to now resolves.
 - Governance: described how compliance is checked, in an automated, a quarterly sampling, and an annual review layer, with an owner and a record for each.
 - Governance: listed the roles the standards name, so each document uses one name for each role. The IT Director, not "team lead", approves a new or retired standard.

@@ -25,8 +25,9 @@ Read these in order. The first three take about an hour. Skim the rest, then com
 5. [Security and privacy](../standards/security.md): what you must never do.
 6. [Testing](../standards/testing.md).
 7. Your stack: [TypeScript](../standards/typescript.md), [React](../standards/react.md), [NestJS](../standards/nestjs.md), [Python](../standards/python.md), [web front end](../standards/web-frontend.md), [data and APIs](../standards/data-and-api.md).
-8. Operations: [infrastructure as code](../standards/infrastructure-as-code.md), [CI/CD](../standards/ci-cd.md), [containers](../standards/containers.md), [observability](../standards/observability.md), [scripting](../standards/scripting.md).
-9. [Governance](../governance/README.md): how decisions get made and how exceptions work.
+8. Delivery: [requirements and design](../standards/requirements-and-design.md), [test data](../standards/test-data.md), [change management](../standards/change-management.md), [release management](../standards/release-management.md).
+9. Operations: [infrastructure as code](../standards/infrastructure-as-code.md), [CI/CD](../standards/ci-cd.md), [containers](../standards/containers.md), [observability](../standards/observability.md), [scripting](../standards/scripting.md).
+10. [Governance](../governance/README.md): how decisions get made and how exceptions work, and how the standards relate to the OLG procedures.
 
 ## First week
 

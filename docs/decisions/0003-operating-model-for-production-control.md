@@ -126,3 +126,7 @@ Until a phase completes, the standards that cannot yet be met are covered by a t
 - [Vulnerability management standard](../standards/vulnerability-management.md)
 - [Governance](../governance/README.md)
 - [0001. Change management tool](./0001-change-management-tool.md)
+
+## Update, 2026-12-23
+
+The **urgent business change** route in this record isn't in OLG-IT-PRC-025 v1.2, which knows only CAB authorization and the emergency route, with a logged exception for a freeze. The [change management standard](../standards/change-management.md#change-types) therefore marks the route **[target]**, and it isn't available until the OLG change management policy (OLG-IT-POL-011) provides for it. Raising that with the policy owner is a follow-up to this decision. See the [alignment map](../governance/olg-procedure-alignment.md#open-items).

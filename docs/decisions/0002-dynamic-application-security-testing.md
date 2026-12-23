@@ -54,3 +54,9 @@ Annual penetration testing, where the organization already does it, continues. D
 - [ZAP baseline scan](https://www.zaproxy.org/docs/docker/baseline-scan/)
 - [ZAP full scan](https://www.zaproxy.org/docs/docker/full-scan/)
 - [OWASP DevSecOps Guideline](https://owasp.org/projects/devsecops-guideline)
+
+## Update, 2026-12-23
+
+OLG-IT-PRC-024 v1.2 now requires most of this decision. A baseline scan against UAT passes before every release. A full active scan runs at least monthly, and before a Significant Release. Dynamic analysis never runs against production. The target of an active scan holds synthetic data only (OLG-IT-PRC-020 Section 7.1). The [CI/CD standard](../standards/ci-cd.md#dynamic-analysis) follows the procedure, so the full scan is now a **MUST**, not a **SHOULD**, and "major release" reads "Significant Release".
+
+The choice of tool (OWASP ZAP) is still the open part of this record, and it stays Proposed until the team confirms it.

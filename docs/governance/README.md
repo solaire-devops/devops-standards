@@ -2,7 +2,7 @@
 
 How the OLG DevOps standards are owned, changed, and enforced.
 
-> Status: Draft, version 0.3. Source: `docs/governance/README.md`. The team should confirm the roles, thresholds, and cadences below, which are proposed defaults.
+> Status: Draft, version 0.4. Source: `docs/governance/README.md`. The team should confirm the roles, thresholds, and cadences below, which are proposed defaults.
 
 ## Roles
 
@@ -22,6 +22,35 @@ Those roles own this repository and its documents. Decisions about production, a
 | IT Director | [cloud-access.md](../standards/cloud-access.md#responsibilities), [change-management.md](../standards/change-management.md#emergency-changes) | Fallback approver when a lead is unavailable, and the escalation point in this document |
 
 One person may hold more than one role. Nobody approves their own request in any of them. A document that needs a role missing from this table adds it here first.
+
+## OLG procedures
+
+The OLG IT policies and procedures rank above these standards. A standard never loosens one. Where a standard and a procedure disagree, the procedure wins, and the standard is corrected in the next pull request. [OLG procedure alignment](./olg-procedure-alignment.md) shows which procedure each standard implements, and what is still open.
+
+### Role names
+
+The procedures use some role names that differ from the ones above. The standards use one name for each role.
+
+| In the OLG procedures | In these standards |
+| --- | --- |
+| Director, OLG IT & Security | IT Director |
+| DevOps Lead | DevOps lead |
+| Security Engineering Lead, and Cybersecurity or Dev Sec Ops | DevSecOps lead |
+| IT Security (GRC) | The GRC function: sampling, the registers, and the metrics |
+| DevOps / IT Operations | The DevOps team |
+| Change Manager, Release Manager, Change Tester, Technical Lead, Product Owner, Tech Support | The same names. They are delivery roles defined in [release-management.md](../standards/release-management.md#roles) and [testing.md](../standards/testing.md) |
+
+### Exceptions to a control in a procedure
+
+A rule in a standard that implements a control in an OLG procedure can't be excepted under the table in [Granting one](#granting-one). The exception follows the OLG exception route instead.
+
+1. The IT Director approves it. Internal Compliance co-approves where there is a compliance, fraud, or regulatory dimension, and the Data Protection Officer where personal data is involved.
+2. It is recorded in the OLG IT Exception Register with its compensating controls and an expiry date: **three months** for a security, access, or integrity control, **six months** otherwise.
+3. One renewal is allowed on the same approval. A second renewal needs a remediation plan.
+4. A lapsed exception is a control failure, and is reported in the monthly metrics.
+5. A **gate bypass** is always a security-control exception, and is also recorded on the Deployment Record. See [ci-cd.md](../standards/ci-cd.md#pipeline-principles).
+
+Keep the record here too, from the [exception record template](../templates/exception-record-template.md), so code and record can be found from each other.
 
 ## Contacts
 
@@ -81,7 +110,7 @@ The grantor MUST NOT be the requester. The record states what is excepted, why, 
 
 ### Renewing and expiring
 
-- An exception is renewed once, by a new record that supersedes the old one and cites the evidence that it is still needed. A second renewal also needs the IT Director.
+- An exception is renewed once, by a new record that supersedes the old one and cites the evidence that it is still needed. A second renewal also needs the IT Director and a remediation plan.
 - At expiry the rule applies again. An exception that lapses without renewal is a rule being broken, and is raised like any other gap in [Compliance](#compliance).
 - When an exception ends, set its status to `Expired` if it lapsed, or `Superseded by NNNN` if a new record replaced it.
 - If three teams need the same exception, change the standard instead. See [Changing a standard](../standards/README.md#changing-a-standard).
@@ -136,3 +165,4 @@ Releases follow Semantic Versioning, described in the [README](../../README.md#v
 | 0.1 | 2026-12-04 | Benjie Velarde | Initial draft |
 | 0.2 | 2026-12-10 | Benjie Velarde | Defined who grants an exception, what it records, and when it expires. Described how compliance is checked, with a cadence and an owner for each layer. Listed the roles the standards name, and made the IT Director the approver for a new or retired standard. Marked the contact entries as the gap that blocks security reporting, with an interim route until they are filled in |
 | 0.3 | 2026-12-18 | Benjie Velarde | Added transition plans: when a standard can't be met because authority sits elsewhere, the IT Director approves a plan with dated milestones and one end date, instead of a chain of exceptions that would lapse first |
+| 0.4 | 2026-12-23 | Benjie Velarde | Added how the OLG procedures rank above the standards, the role names they use, and the exception route for a control that a procedure sets: IT Director approval, the OLG IT Exception Register, three or six months, and a remediation plan for a second renewal |
